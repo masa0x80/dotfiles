@@ -1,5 +1,8 @@
 #!/bin/bash
 
-if ! type mise >/dev/null 2>&1; then
+# mise.toml を読む前に mise 自身を最新にしておく
+if type mise >/dev/null 2>&1; then
+  brew upgrade mise
+else
   brew install mise
 fi
