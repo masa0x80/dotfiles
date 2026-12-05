@@ -3,7 +3,7 @@
 if [ ! -r "$AGE_RECIPIENT" ]; then
   exit 1
 else
-  if [ -z "$i" ]; then
+  if [ -z "$1" ]; then
     rage --encrypt -o - -R $AGE_RECIPIENT -a
   else
     rage --encrypt -o - -R $AGE_RECIPIENT -a "$1"

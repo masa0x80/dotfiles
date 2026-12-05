@@ -5,7 +5,7 @@ totp() {
   pass=$(passage master/password)
   if [ "$1" = "add" ]; then
     account="$2"
-    TOTP_PASS="$pass" totp-cli add $ns $accont
+    TOTP_PASS="$pass" totp-cli add $ns $account
   elif [ "$1" = "delete" ]; then
     selected=$2
     if [ "$selected" = "" ]; then
