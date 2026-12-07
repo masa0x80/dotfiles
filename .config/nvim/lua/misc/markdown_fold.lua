@@ -16,7 +16,7 @@ local function parse_injections(bufnr)
 
 	local parser = vim.treesitter.get_parser(bufnr, nil, { error = false })
 	if parser then
-		-- rage = true でバッファ全体を injection ごとパースする
+		-- age = true でバッファ全体を injection ごとパースする
 		parser:parse(true)
 	end
 end
