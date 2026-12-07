@@ -115,12 +115,8 @@
 # Utilities
 "brew:mas" = "latest"
 "brew:ical-buddy" = "latest"
-"brew:totp-cli" = "latest"
 "brew:gibo" = "latest"
-"brew:pass" = "latest"
 "brew:rage" = "latest"
-"brew:tree" = "latest" # for passage
-"brew:qrencode" = "latest" # for passage
 "brew:csvq" = "latest"
 "brew:dyff" = "latest"
 
@@ -226,12 +222,6 @@
 # NOTE: Meltypeはconfig.jsonをrenameで置き換えて保存し、ファイル単位のsymlinkを壊すので、ディレクトリーごとsymlinkする
 #       学習データ(conversions.json, languages.json)や生成される config.schema.json は .config/.gitignore で除外する
 "~/Library/Application Support/Meltype" = { source = ".config/meltype", mode = "symlink" }
-
-# passage はHomebrewやmiseで配布されていないので、cloneして post-repos hook で ~/.local にインストールする
-# NOTE: symlink だと $0 基準で platform/darwin.sh を探すため macOS 用の clip/getopt が読み込まれない
-[bootstrap.repos."~/.ghq/github.com/FiloSottile/passage"]
-url = "https://github.com/FiloSottile/passage.git"
-ref = "1.7.4a2"
 
 # }}}
 
@@ -479,8 +469,6 @@ post-packages = [
   "brew list --formula im-select >/dev/null 2>&1 || brew install daipeihust/tap/im-select",
   "brew list --cask meltype >/dev/null 2>&1 || { brew tap yksr-melt/meltype https://github.com/yksr-melt/Meltype.git && brew install --cask yksr-melt/meltype/meltype; }",
 ]
-# NOTE: /usr/bin/make は xcode-select の shim なので、brew の gmake を使う
-post-repos = "gmake -C ~/.ghq/github.com/FiloSottile/passage install PREFIX=$HOME/.local WITH_ZSHCOMP=yes WITH_BASHCOMP=no WITH_FISHCOMP=no"
 post-dotfiles = "mkdir -p ~/ScreenShots"
 # macOS設定を再起動なしで即時反映する
 post-defaults = [

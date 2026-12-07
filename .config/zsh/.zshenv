@@ -52,9 +52,6 @@ export GRAVEYARD="$XDG_DATA_HOME/trash"
 
 export AGE_IDENTITY="$HOME/.ssh/age"
 export AGE_RECIPIENT="$HOME/.ssh/age.pub"
-export PASSAGE_IDENTITIES_FILE="$HOME/.ssh/key"
-export PASSAGE_RECIPIENTS_FILE="$HOME/.ssh/key.pub"
-export PASSAGE_AGE=rage
 
 export CURL_CA_BUNDLE=/opt/homebrew/etc/ca-certificates/cert.pem
 export GIT_SSL_CAINFO=/opt/homebrew/etc/ca-certificates/cert.pem
