@@ -28,7 +28,8 @@ keybind = cmd+enter=toggle_maximize
 
 keybind = ctrl+i=text:\x09
 
-keybind = global:ctrl+cmd+p=text:\x11
+# Rex に移行中: ctrl+cmd+p は Karabiner 経由で Rex の _misc セッションを開くのに使う
+# keybind = global:ctrl+cmd+p=text:\x11
 
 # `macos-option-as-alt = false` のままにしたいので手動設定する
 keybind = alt+1=esc:1
