@@ -148,6 +148,7 @@
 "brew-cask:onedrive" = "latest"
 "brew-cask:raycast" = "latest"
 "brew-cask:rectangle" = "latest"
+"brew-cask:rex-app" = "latest"
 "brew-cask:slack" = "latest"
 "brew-cask:thaw" = "latest"
 "brew-cask:wezterm" = "latest"
@@ -202,6 +203,7 @@
 "~/.config/nvim" = { source = ".config/nvim", mode = "symlink" }
 "~/.config/pgcli" = { source = ".config/pgcli", mode = "symlink" }
 "~/.config/pry" = { source = ".config/pry", mode = "symlink" }
+"~/.config/rex" = { source = ".config/rex", mode = "symlink" }
 "~/.config/ripgrep" = { source = ".config/ripgrep", mode = "symlink" }
 "~/.config/rubocop" = { source = ".config/rubocop", mode = "symlink" }
 "~/.config/sheldon" = { source = ".config/sheldon", mode = "symlink" }

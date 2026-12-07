@@ -1,0 +1,325 @@
+-- Rex 設定（叩き台）
+--
+-- herdr/config.toml の prefix 操作を Rex のキーシーケンスで再現したもの。
+-- Rex 既定の cmd 系バインドはそのまま残している。
+--
+-- 反映: rex config reload / 確認: rex config check, rex keymap
+-- 参考: https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts
+--       https://www.superlogical.com/rex/docs/reference/mac-actions
+--
+-- 「TODO」はドキュメントで同等機能を確認できなかったもの。
+-- 「要確認」はアクションは存在するが、引数やキー表記を実機で確かめていないもの。
+
+---@diagnostic disable: undefined-global
+
+local P = "ctrl+s"
+
+---@param keys string|string[] prefix の後に続くキー
+---@param action string
+---@param args table|nil
+local function pbind(keys, action, args)
+  if type(keys) == "string" then
+    keys = { keys }
+  end
+  for _, k in ipairs(keys) do
+    rex.bind(P .. ">" .. k, action, args)
+  end
+end
+
+-- prefix を2回押すと ctrl+s をそのまま端末へ送る
+pbind("ctrl+s", "pane.send_key", { key = "ctrl+s" })
+
+------------------------------------------------------------------------------
+-- Ghostty から持ってきたもの
+------------------------------------------------------------------------------
+
+-- Ghostty: keybind = ctrl+i=text:\x09
+rex.bind("ctrl+i", "pane.send_key", { key = "tab" })
+
+-- Ghostty: macos-option-as-alt = false のまま alt+N を ESC N として送る
+-- 要確認: Settings > Terminal > Keyboard > Option key を left_sends_alt 等にするなら不要
+for i = 1, 9 do
+  rex.bind("alt+[Digit" .. i .. "]", "pane.send_key", { key = "alt+" .. i })
+end
+
+-- TODO: Ghostty の cmd+enter=toggle_maximize
+--   Rex では cmd+enter は pane.split.auto。最大化アクション名は未確認。
+-- TODO: Ghostty の global:ctrl+cmd+p（グローバルショートカット）
+--   Quick Terminal のショートカットは Settings > Interface > Quick Terminal で設定する。
+
+------------------------------------------------------------------------------
+-- ペイン
+------------------------------------------------------------------------------
+
+-- split_vertical / split_horizontal
+-- 要確認: 記号キーは物理キー指定 [Code] で書いている
+pbind({ "[Backslash]", "v", "[Semicolon]" }, "pane.split", { direction = "right" })
+pbind({ "[Minus]", "h" }, "pane.split", { direction = "down" })
+
+-- focus_pane_*
+pbind("ctrl+h", "pane.focus", { direction = "left" })
+pbind("ctrl+j", "pane.focus", { direction = "down" })
+pbind("ctrl+k", "pane.focus", { direction = "up" })
+pbind("ctrl+l", "pane.focus", { direction = "right" })
+
+-- cycle_pane_next / cycle_pane_previous
+-- Rex はフォーカス移動でズームを解除するので、ズーム中なら移動先のペインをズームし直す
+---@param method string rex.session のフォーカス移動メソッド名
+local function focus_keeping_zoom(method)
+  return function(_, _)
+    local view, err = rex.session.view({})
+    if err ~= nil then
+      error(err, 0)
+    end
+    local zoomed = false
+    for _, w in ipairs(view.windows or {}) do
+      if w.window_id == view.active_window_id then
+        zoomed = w.tiled_zoomed_block_id ~= nil
+      end
+    end
+
+    local _, ferr = rex.session[method]({ wrap = true })
+    if ferr ~= nil then
+      error(ferr, 0)
+    end
+    if zoomed then
+      local _, zerr = rex.session.zoom_block({ zoom = true })
+      if zerr ~= nil then
+        error(zerr, 0)
+      end
+    end
+  end
+end
+
+rex.action({
+  name = "focus_next_keep_zoom",
+  title = "Focus Next Pane (Keep Zoom)",
+  run = focus_keeping_zoom("focus_next_pane"),
+})
+rex.action({
+  name = "focus_previous_keep_zoom",
+  title = "Focus Previous Pane (Keep Zoom)",
+  run = focus_keeping_zoom("focus_previous_pane"),
+})
+
+-- Rex は ctrl+i と tab を区別するので両方に割り当てる
+pbind({ "ctrl+i", "tab" }, "focus_next_keep_zoom")
+pbind("ctrl+o", "focus_previous_keep_zoom")
+
+-- last_pane
+-- 要確認: client.navigate.back はナビゲーション履歴を戻る動作なので、厳密な「直前のペイン」とは違うかもしれない
+pbind("ctrl+[Semicolon]", "client.navigate.back")
+
+-- swap_pane_*（Rex ではペインの移動）
+pbind("shift+h", "pane.move", { direction = "left" })
+pbind("shift+j", "pane.move", { direction = "down" })
+pbind("shift+k", "pane.move", { direction = "up" })
+pbind("shift+l", "pane.move", { direction = "right" })
+
+pbind("ctrl+r", "pane.rename") -- rename_pane
+pbind("shift+q", "pane.close") -- close_pane
+pbind({ "z", "ctrl+z" }, "pane.zoom") -- zoom
+
+-- resize_mode: prefix+shift+r で入り、hjkl でリサイズ、Esc/Enter で抜ける
+rex.mode("resize", { exclusive = true })
+pbind("shift+r", "client.mode.enter", { name = "resize" })
+for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  rex.bind("resize/" .. key, "pane.resize", { direction = dir })
+  rex.bind("resize/shift+" .. key, "pane.resize", { direction = dir, amount = 15 })
+end
+rex.bind("resize/[Equal]", "pane.balance")
+rex.bind("resize/enter", "client.mode.exit")
+
+-- copy_mode
+pbind("ctrl+f", "pane.copy_mode.enter")
+-- TODO: edit_scrollback (prefix+f)
+--   同等アクションはない。rex capture -b <block> で取り出して $EDITOR で開くカスタムアクションを作る
+
+------------------------------------------------------------------------------
+-- タブ
+------------------------------------------------------------------------------
+
+-- new_tab (workspace-tools.new-tab)
+-- 要確認: 新しいタブが末尾に追加されるか、現在のタブの隣に追加されるか
+pbind("c", "client.tab.new")
+-- TODO: prefix+shift+c（現在のタブの前に作る）
+
+pbind("r", "client.tab.rename") -- rename_tab
+pbind("ctrl+n", "client.tab.next") -- next_tab
+pbind("ctrl+p", "client.tab.previous") -- previous_tab
+
+-- move-tab-next / move-tab-prev
+pbind("shift+n", "client.tab.move", { direction = "forward" })
+pbind("shift+p", "client.tab.move", { direction = "backward" })
+
+-- tab-1..7
+for i = 1, 7 do
+  pbind(tostring(i), "client.tab.goto", { index = i })
+end
+
+-- tab-right-3..1（8/9/0 は右端から数える）
+-- client.tab.goto の負の index は -1（最後のタブ）しか効かないので、タブ数から位置を計算する
+rex.action({
+  name = "tab_goto_from_right",
+  title = "Go to Tab from Right",
+  args = { n = "integer" },
+  run = function(_, args)
+    local view, err = rex.session.view({})
+    if err ~= nil then
+      error(err, 0)
+    end
+    local count = #(view.windows or {})
+    if count == 0 then
+      return
+    end
+    -- タブの表示はクライアントが持っているので、切り替えはクライアント自身のアクションに任せる
+    rex.client.queue("client.tab.goto", { index = math.max(count + 1 - args.n, 1) })
+  end,
+})
+
+for key, n in pairs({ ["8"] = 3, ["9"] = 2, ["0"] = 1 }) do
+  pbind(key, "tab_goto_from_right", { n = n })
+end
+
+-- break-pane: 現在のペインを、今いるタブのすぐ右の新しいタブとして独立させる (prefix+!)
+-- pane.move_to_new_tab は末尾にタブを作るので、仮のペインでタブを作って位置を決めてから入れ替える
+local function check(result, err)
+  if err ~= nil then
+    error(err, 0)
+  end
+  return result
+end
+
+rex.action({
+  name = "break_pane_right",
+  title = "Move Pane to New Tab (Right of Current)",
+  run = function(_, _)
+    local view = check(rex.session.view({}))
+    local windows = view.windows or {}
+    local cur
+    for i, w in ipairs(windows) do
+      if w.window_id == view.active_window_id then
+        cur = i
+      end
+    end
+    if cur == nil then
+      return
+    end
+    local count = 0
+    for _, layer in ipairs(windows[cur].layers or {}) do
+      count = count + #(layer.blocks or {})
+    end
+    if count < 2 then
+      return
+    end
+    local block_id = windows[cur].focused_block_id
+
+    local nw = check(rex.session.new_window({
+      layout = rex.layout.block({
+        flavor = "com.superlogical.terminal.shell",
+        options = { command = { "sleep", "60" } },
+      }),
+      focus = false,
+    }))
+    local placeholder = nw.block_ids[1]
+    local ok, err = pcall(function()
+      local args = { window_id = nw.window_id }
+      if windows[cur + 1] then
+        args.before_window_id = windows[cur + 1].window_id
+      end
+      check(rex.session.move_window(args))
+      check(rex.session.move_block({ block_id = block_id, anchor_block_id = placeholder }))
+    end)
+    -- 成功時は仮のペインだけ、失敗時は作ったタブごと閉じる
+    rex.call("block.close", { session_id = view.session_id, block_id = placeholder })
+    if not ok then
+      error(err, 0)
+    end
+  end,
+})
+
+pbind("shift+1", "break_pane_right")
+
+-- join-tab-prev / join-tab-next (prefix+< / prefix+>)
+-- 現在のペインを隣のタブ（端では反対端）の選択中ペインの右に移す。フォーカスも移る
+---@param step integer 1 なら次のタブ、-1 なら前のタブ
+local function join_tab(step)
+  return function(_, _)
+    local view, err = rex.session.view({})
+    if err ~= nil then
+      error(err, 0)
+    end
+    local windows = view.windows or {}
+    local n = #windows
+    if n < 2 then
+      return
+    end
+    local cur
+    for i, w in ipairs(windows) do
+      if w.window_id == view.active_window_id then
+        cur = i
+      end
+    end
+    if cur == nil then
+      return
+    end
+    local target = windows[(cur - 1 + step) % n + 1]
+    local _, merr = rex.session.move_block({
+      block_id = windows[cur].focused_block_id,
+      anchor_block_id = target.focused_block_id,
+      direction = "horizontal",
+      side = "after",
+    })
+    if merr ~= nil then
+      error(merr, 0)
+    end
+  end
+end
+
+rex.action({ name = "join_tab_next", title = "Join Pane to Next Tab", run = join_tab(1) })
+rex.action({ name = "join_tab_previous", title = "Join Pane to Previous Tab", run = join_tab(-1) })
+
+pbind({ "shift+[Comma]", "ctrl+shift+[Comma]" }, "join_tab_previous")
+pbind({ "shift+[Period]", "ctrl+shift+[Period]" }, "join_tab_next")
+
+------------------------------------------------------------------------------
+-- エージェント・UI・その他
+------------------------------------------------------------------------------
+
+-- _misc セッションを開く（なければ作る）。herdr の ctrl+q (workspace-tools.misc) に相当
+-- 他のアプリからは Karabiner が Rex を前面に出してから ctrl+cmd+p を送る
+local MISC_SESSION = "_misc"
+rex.action({
+  name = "open_misc",
+  title = "Open _misc Session",
+  run = function(_, _)
+    local list = check(rex.call("session.list", {}))
+    local id
+    for _, s in ipairs(list.sessions or {}) do
+      if s.label == MISC_SESSION then
+        id = s.session_id
+      end
+    end
+    if id == nil then
+      local created = check(rex.call("session.create", {
+        label = MISC_SESSION,
+        initial_windows = { { layout = rex.layout.block({ flavor = "com.superlogical.terminal.shell" }) } },
+      }))
+      id = created.session_id
+    end
+    -- 表示するセッションの切り替えはクライアント自身のアクションに任せる
+    rex.client.queue("session.select", { session_id = id })
+  end,
+})
+rex.bind("ctrl+cmd+p", "open_misc")
+
+-- jump-blocked → エージェントの状態一覧
+pbind("ctrl+a", "pane.view_activity")
+pbind("ctrl+[Period]", "client.sidebar.activity.toggle") -- toggle_sidebar
+pbind("shift+e", "client.config.reload") -- reload_config
+
+-- TODO: detach (prefix+d) — 同等アクションなし。クライアントを閉じてもセッションはサーバーに残る
+
+-- herdr の [session] resume_agents_on_restore = true に相当する設定
+-- Claude Code の再開には rex skill setup --agent claude で入るフックが必要
+-- rex.set("resume.defaults", ...) -- 値の形式は未確認

@@ -20,6 +20,7 @@
 !/npm
 !/nvim
 !/pry
+!/rex
 !/ripgrep
 !/rubocop
 !/sheldon
