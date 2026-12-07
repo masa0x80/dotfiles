@@ -50,8 +50,8 @@ export JIRA_BASE_URL='https://jira.atlassian.com'
 # https://github.com/nivekuil/rip
 export GRAVEYARD="$XDG_DATA_HOME/trash"
 
-export AGE_IDENTITY="$HOME/.ssh/age"
-export AGE_RECIPIENT="$HOME/.ssh/age.pub"
+export AGE_IDENTITY="$HOME/.ssh/age-pq"
+export AGE_RECIPIENT="$HOME/.ssh/age-pq.pub"
 
 export CURL_CA_BUNDLE=/opt/homebrew/etc/ca-certificates/cert.pem
 export GIT_SSL_CAINFO=/opt/homebrew/etc/ca-certificates/cert.pem
