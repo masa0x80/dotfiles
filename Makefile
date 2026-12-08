@@ -54,10 +54,16 @@ MISE := /opt/homebrew/bin/mise
 GHQ_ROOT ?= $(HOME)/.ghq
 DOTFILES_LOCAL_DIR ?= $(firstword $(wildcard $(GHQ_ROOT)/*/*/dotfiles.local))
 
+ifndef GITHUB_TOKEN
+GITHUB_TOKEN := $(shell gh auth token --hostname github.com 2>/dev/null)
+ifneq ($(GITHUB_TOKEN),)
+export GITHUB_TOKEN
+endif
+endif
+
 ifndef MISE_GITHUB_TOKEN
-MISE_GITHUB_TOKEN := $(shell gh auth token --hostname github.com 2>/dev/null)
-ifneq ($(MISE_GITHUB_TOKEN),)
-export MISE_GITHUB_TOKEN
+ifneq ($(GITHUB_TOKEN),)
+export MISE_GITHUB_TOKEN := $(GITHUB_TOKEN)
 endif
 endif
 
