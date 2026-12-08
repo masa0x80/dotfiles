@@ -54,6 +54,13 @@ MISE := /opt/homebrew/bin/mise
 GHQ_ROOT ?= $(HOME)/.ghq
 DOTFILES_LOCAL_DIR ?= $(firstword $(wildcard $(GHQ_ROOT)/*/*/dotfiles.local))
 
+ifndef MISE_GITHUB_TOKEN
+MISE_GITHUB_TOKEN := $(shell gh auth token --hostname github.com 2>/dev/null)
+ifneq ($(MISE_GITHUB_TOKEN),)
+export MISE_GITHUB_TOKEN
+endif
+endif
+
 # auto_updates trueのcaskアプリは自身の更新に委ねる
 export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS := 1
 
