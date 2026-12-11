@@ -36,11 +36,8 @@
                         "manipulators": [
                             {
                                 "from": {
-                                    "modifiers": { "optional": ["any"] },
-                                    "simultaneous": [
-                                        { "key_code": "j" },
-                                        { "key_code": "quote" }
-                                    ]
+                                    "key_code": "quote",
+                                    "modifiers": { "mandatory": ["option"] }
                                 },
                                 "to": [{ "key_code": "grave_accent_and_tilde" }],
                                 "type": "basic"
