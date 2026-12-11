@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon navi herdr sheldon claude
+install: mise-update bat silicon navi herdr sheldon claude terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -139,6 +139,12 @@ navi: bootstrap
 .PHONY: sheldon
 sheldon: bootstrap
 	./scripts/sheldon
+
+# Ghostty がない環境でも TERM=xterm-ghostty を使えるようにする
+# NOTE: Homebrew の ncurses で作ると macOS 標準の ncurses で読めないことがあるので、/usr/bin/tic を使う
+.PHONY: terminfo
+terminfo:
+	/usr/bin/tic -x -o ~/.terminfo etc/terminfo/xterm-ghostty.terminfo
 
 .PHONY: claude
 claude:

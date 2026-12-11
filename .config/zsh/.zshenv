@@ -20,6 +20,13 @@ if [[ -n "$HERDR_ENV" ]]; then
   export TERM="xterm-ghostty"
 fi
 
+# Rex の既定の TERM（xterm-256color）は打ち消し線に対応していないので、Ghostty の terminfo を使う
+# NOTE: terminfo は `make terminfo` で ~/.terminfo に入れる（Ghostty のインストールは不要）
+#       Neovim の :terminal など、Rex の中で動く別の端末は対象外にする
+if [[ $TERM_PROGRAM == rex && $TERM == xterm-256color && -z $NVIM && -r $HOME/.terminfo/78/xterm-ghostty ]]; then
+  export TERM="xterm-ghostty"
+fi
+
 # zsh
 export ZDOTDIR=$XDG_CONFIG_HOME/zsh
 
