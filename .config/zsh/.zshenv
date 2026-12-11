@@ -82,9 +82,6 @@ path=(
   # golang
   $GOPATH/bin(N-/)
 
-  # mise 本体
-  $HOME/.local/bin(N-/)
-
   /opt/homebrew/bin(N-/)
   /usr/local/bin(N-/)
 
@@ -118,6 +115,10 @@ if (( ${+commands[brew]} )); then
     source $cache
   }
 fi
+
+# brew 版より ~/.local/bin の mise を優先する
+# NOTE: brew shellenv が /opt/homebrew/bin を PATH の先頭に置くので、その後に追加する
+path=($HOME/.local/bin(N-/) $path)
 
 # Pager
 (( ${+commands[bat]} )) && export PAGER=bat
