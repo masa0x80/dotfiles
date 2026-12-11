@@ -47,9 +47,9 @@ brew-init:
 
 # brew_init 直後でも brew/mise を参照できるようにする
 # NOTE: PATHが通ってない場合に brew や mise 見つからない場合がある
-export PATH := /opt/homebrew/bin:$(PATH)
+export PATH := $(HOME)/.local/bin:/opt/homebrew/bin:$(PATH)
 BREW := /opt/homebrew/bin/brew
-MISE := /opt/homebrew/bin/mise
+MISE := $(HOME)/.local/bin/mise
 
 GHQ_ROOT ?= $(HOME)/.ghq
 DOTFILES_LOCAL_DIR ?= $(firstword $(wildcard $(GHQ_ROOT)/*/*/dotfiles.local))

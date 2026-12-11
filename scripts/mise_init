@@ -1,8 +1,26 @@
 #!/bin/bash
+set -euo pipefail
 
-# mise.toml を読む前に mise 自身を最新にしておく
-if type mise >/dev/null 2>&1; then
-  brew upgrade mise
+# mise.toml を読む前に mise 自身を更新しておく
+# NOTE: brew は最新版しか入れられず minimum_release_age を守れないので、公式のインストーラーで入れる
+
+MISE="$HOME/.local/bin/mise"
+
+if [ -x "$MISE" ]; then
+  # 公開から minimum_release_age が経過した最新版に更新する
+  # NOTE: 変更直後で trust されていない mise.toml を読まないように $HOME で実行する
+  "$MISE" -C "$HOME" self-update --yes --no-plugins
 else
-  brew install mise
+  # 初回は ~/.config/mise/config.toml がまだないので、リポジトリーの設定から読む
+  config="$(cd "$(dirname "$0")/.." && pwd)/.config/mise/config.toml"
+  age=$(sed -n 's/^minimum_release_age *= *"\([^"]*\)".*/\1/p' "$config")
+  : "${age:?minimum_release_age is not found in $config}"
+
+  installer=$(curl -fsSL https://mise.run)
+  MISE_MINIMUM_RELEASE_AGE="$age" MISE_INSTALL_PATH="$MISE" sh -c "$installer"
 fi
+
+# zsh の補完を生成する（.zshenv で fpath に追加しているディレクトリーに置く）
+completion=$("$MISE" -C "$HOME" completion zsh)
+mkdir -p "$HOME/.local/share/zsh/site-functions"
+printf '%s\n' "$completion" >"$HOME/.local/share/zsh/site-functions/_mise"

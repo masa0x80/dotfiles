@@ -82,6 +82,9 @@ path=(
   # golang
   $GOPATH/bin(N-/)
 
+  # mise 本体
+  $HOME/.local/bin(N-/)
+
   /opt/homebrew/bin(N-/)
   /usr/local/bin(N-/)
 
