@@ -63,6 +63,7 @@
 "brew:lynx" = "latest"
 
 # Shell
+"brew:mise" = "latest" # brew版のmise前提の処理用に入れておく
 "brew:starship" = "latest"
 "brew:sheldon" = "latest"
 "brew:herdr" = "latest"
