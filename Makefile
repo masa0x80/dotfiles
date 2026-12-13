@@ -144,6 +144,7 @@ sheldon: bootstrap
 # NOTE: Homebrew の ncurses で作ると macOS 標準の ncurses で読めないことがあるので、/usr/bin/tic を使う
 .PHONY: terminfo
 terminfo:
+	rm -f ~/.terminfo/*/xterm-ghostty ~/.terminfo/*/ghostty
 	/usr/bin/tic -x -o ~/.terminfo etc/terminfo/xterm-ghostty.terminfo
 
 .PHONY: claude
