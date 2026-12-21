@@ -77,4 +77,7 @@ if [[ $TERM_PROGRAM == rex && -n $REX_BLOCK ]] && (( ${+commands[rex]} )); then
   }
   add-zsh-hook precmd _rex_tab_precmd
   add-zsh-hook preexec _rex_tab_preexec
+
+  # タブ名の先頭に左から何番目かを付ける常駐プロセスを起動する（動いていれば何もしない）
+  (( ${+commands[rex-tab-numbers]} )) && (rex-tab-numbers &!) >/dev/null 2>&1
 fi

@@ -1,0 +1,112 @@
+#!/usr/bin/env zsh
+# Rex のタブ（window）のラベルの先頭に、prefix+数字で飛べるタブの番号を Nerd Font の四角数字（󰎤 など）で付け続ける
+# 左から 7 つは 1〜7、右から 3 つは左から 8・9・0（init.lua の tab_goto_from_right と同じ割り当て）
+# 両方に当たるタブ（タブが 9 つ以下のとき）は右からの番号を付け、どちらにも当たらないタブには付けない
+# 番号の前には、そのタブのペインで動いている Claude Code の状態をアイコンで付ける
+# （Claude Code が OSC 7501 で Rex に報告する状態。タブに複数あるときは blocked > error > working > done > idle の順で優先する）
+# Rex にはタブ番号を表示する設定がないので、セッションの表示や Claude Code の状態が変わるたびにラベルを付け直す
+# zsh の起動時に呼ばれる。すでに動いていれば何もしない
+
+emulate -L zsh
+setopt extended_glob
+# Nerd Font の数字の範囲指定やラベルの切り出しを文字単位で行う
+[[ ${LC_ALL:-${LC_CTYPE:-$LANG}} == *(#i)utf(-|)8* ]] || export LC_ALL=en_US.UTF-8
+
+# md-numeric_N_box。コードポイントが等間隔ではないので並べて書く
+typeset -A digits=(
+  0 $'\U000F03A1' 1 $'\U000F03A4' 2 $'\U000F03A7' 3 $'\U000F03AA' 4 $'\U000F03AD'
+  5 $'\U000F03B1' 6 $'\U000F03B3' 7 $'\U000F03B6' 8 $'\U000F03B9' 9 $'\U000F03BC'
+)
+# 付け直すときに取り除く、付けてある番号
+digit_prefix="([${(j::)${(@v)digits}}] ##)"
+
+# Claude Code の状態ごとのアイコン。色を付けたいので絵文字にする（ラベルにはエスケープシーケンスを入れられない）
+# ▶️ と ⏸️ は絵文字で表示させるための異体字セレクター（U+FE0F）を付けている
+typeset -A icons=(
+  blocked $'\u2753' error $'\u274C' working $'\u25B6\uFE0F' done $'\u2705' idle $'\u23F8\uFE0F'
+)
+typeset -A rank=(blocked 5 error 4 working 3 done 2 idle 1)
+# 付け直すときに取り除く、付けてある状態アイコン
+status_prefix="([${(j::)${(@v)icons}}]## ##)"
+
+# ペイン（block）ごとの Claude Code の状態。報告がなければ空
+typeset -A block_state
+
+# ペインの Claude Code の状態を問い合わせて block_state に入れる。変わったときだけ 0 を返す
+refresh_block() {
+  local session_id=$1 block_id=$2
+  local st
+  st=$(rex --autostart=false api call block.method \
+    "$(jq -nc --arg s "$session_id" --arg b "$block_id" '{session_id: $s, block_id: $b, method: "program_status"}')" 2>/dev/null |
+    jq -r --argjson r '{"blocked":5,"error":4,"working":3,"done":2,"idle":1}' \
+      '[.records[]? | select(.effective_app == "claude-code") | .state | if $r[.] then . else "idle" end] | max_by($r[.]) // ""')
+  [[ ${block_state[$block_id]} == "$st" ]] && return 1
+  block_state[$block_id]=$st
+  return 0
+}
+
+pidfile=${TMPDIR:-/tmp}/rex-tab-numbers.pid
+if [[ -r $pidfile ]] && kill -0 "$(<$pidfile)" 2>/dev/null; then
+  exit 0
+fi
+print $$ >$pidfile
+trap 'rm -f $pidfile' EXIT
+trap 'exit 1' HUP INT TERM
+
+# セッション 1 つ分のタブに番号を振り直す
+renumber() {
+  local session_id=$1
+  rex --autostart=false api call session.view "{\"session_id\":\"$session_id\"}" 2>/dev/null |
+    jq -r '(.windows // []) as $w | $w | to_entries[] |
+      [.value.window_id, (.key + 1 | tostring), ($w | length | tostring), .value.label,
+       ([.value.layers[]?.blocks[]?.block_id] | join(" "))] | @tsv' |
+    while IFS=$'\t' read -r window_id n count label blocks; do
+      local base=${${label##${~status_prefix}}##${~digit_prefix}}
+      # タブのペインのうち、いちばん優先度の高い Claude Code の状態
+      local st= b
+      for b in ${=blocks}; do
+        local s=${block_state[$b]}
+        [[ -n $s ]] && (( ${rank[$s]} > ${rank[$st]:-0} )) && st=$s
+      done
+      local key=
+      if (( count - n < 3 )); then
+        # 右端が 0、その左が 9、さらに左が 8
+        key=${${(s: :):-0 9 8}[count - n + 1]}
+      elif (( n <= 7 )); then
+        key=$n
+      fi
+      local want=$base
+      [[ -n $key ]] && want="${digits[$key]}  $want"
+      [[ -n $st ]] && want="${icons[$st]} $want"
+      [[ $label == "$want" ]] && continue
+      rex --autostart=false api call session.set_window_label \
+        "$(jq -nc --arg s "$session_id" --arg w "$window_id" --arg l "$want" '{session_id: $s, window_id: $w, label: $l}')" \
+        >/dev/null 2>&1
+    done
+}
+
+# 起動時に全ペインの Claude Code の状態を調べ、全セッションを振り直す
+rex --autostart=false ls --json 2>/dev/null | jq -r '.sessions[].session_id' | while read -r s; do
+  rex --autostart=false api call session.view "{\"session_id\":\"$s\"}" 2>/dev/null |
+    jq -r '.windows[]?.layers[]?.blocks[]?.block_id' | while read -r b; do
+      refresh_block "$s" "$b"
+    done
+  renumber "$s"
+done
+
+# タブの作成・削除・移動・ラベル変更はどれも session_view_changed になる
+# 自分で付け直したラベルでもイベントは来るが、番号が合っていれば何もしないので止まる
+# Claude Code の状態の報告（program_status_*）はツールを呼ぶたびに来るので、状態が変わったときだけ付け直す
+# サーバーが止まったら終了し、次に zsh が起動したときにまた立ち上がる
+rex --autostart=false events --all --json 2>/dev/null |
+  jq --unbuffered -r 'select(.type == "session_event") | .payload as $p |
+    if $p.event.type == "session_view_changed" then ["view", $p.session_id]
+    elif $p.event.type == "block_event" and ($p.event.payload.name | startswith("program_status_")) then
+      ["status", $p.session_id, $p.event.payload.block_id]
+    else empty end | @tsv' |
+  while IFS=$'\t' read -r kind s b; do
+    if [[ $kind == status ]]; then
+      refresh_block "$s" "$b" || continue
+    fi
+    renumber "$s"
+  done
