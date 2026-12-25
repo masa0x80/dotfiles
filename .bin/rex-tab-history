@@ -1,0 +1,108 @@
+#!/usr/bin/env zsh
+# Rex で選択したペイン（block）の履歴を、タブやセッションをまたいで新しい順に記録し続ける
+# init.lua の last_pane（prefix+ctrl+s）が、直前のペインに戻るために読む
+# init.lua では rex.on が使えず、「直前のペイン」と往復するアクションもないので、常駐して記録する
+# zsh の起動時に呼ばれる。すでに動いていれば何もしない
+#
+# - セッション内のタブやペインの切り替え: 専用のイベントがないペインの分も含めて session_view_changed で分かる
+# - 表示するセッションの切り替え: 専用のイベントがないので process_changed で判断する。このイベントは前景プロセスが
+#   変わったときのほか、クライアントがペインの出力を受け取り始めるたびに、何も変わっていなくても送られる
+#   （session.describe_block の説明に書かれている仕様）。アプリは表示するセッションのペインに接続し直すので、
+#   前景プロセスが前回と同じまま届いたら、そのセッションに切り替わったとみなす
+
+emulate -L zsh
+zmodload zsh/system || exit 1
+
+# init.lua の PANE_HISTORY と揃える
+state_dir=$HOME/.local/state/rex-tab-history
+history_file=$state_dir/history
+max_entries=20
+
+mkdir -p $state_dir 2>/dev/null
+{ : >>$state_dir/lock } 2>/dev/null || exit 1
+zsystem flock -t 0 $state_dir/lock 2>/dev/null || exit 0
+
+# 表示中のセッション。最初は、このスクリプトを起動したシェルのあるセッションとみなす
+current=$(rex --autostart=false whoami --json 2>/dev/null | jq -r '.session_id // empty')
+# ペインごとの前景プロセス
+typeset -A foreground
+# 選択したペインの「セッション ID 空白 ペイン ID」。新しい順
+typeset -a panes
+[[ -r $history_file ]] && panes=("${(@f)$(<$history_file)}")
+
+# 表示中のセッションで選択しているペインを履歴の先頭に移す
+record() {
+  [[ -n $current ]] || return
+  local block
+  block=$(rex --autostart=false api call session.view "{\"session_id\":\"$current\"}" </dev/null 2>/dev/null |
+    jq -r '.active_window_id as $a | .windows[]? | select(.window_id == $a) | .focused_block_id // empty')
+  [[ -n $block ]] || return
+  local entry="$current $block"
+  [[ ${panes[1]} == "$entry" ]] && return
+  panes=("$entry" "${(@)panes:#* $block}")
+  panes=("${(@)panes[1,max_entries]}")
+  print -rl -- "${(@)panes:#}" >$history_file.tmp && mv -f $history_file.tmp $history_file
+}
+
+# 前景プロセスを比べるための jq のフィルター。変化がないことを見分けられればよい
+fg_key='(.foreground | if . == null then "" else [.pid, .name, .argv0, .cwd] | tojson end)'
+
+# 起動時に全ペインの前景プロセスを調べておく。ペインごとに rex を起動すると遅いので、Lua で 1 回にまとめる
+while read -r block fg; do
+  foreground[$block]=$fg
+done < <(rex --autostart=false do --json -e '
+  local out = {}
+  for _, s in ipairs(rex.call("session.list", {}).sessions or {}) do
+    rex.call("session.attach", { session_id = s.session_id })
+    local view = rex.call("session.view", { session_id = s.session_id })
+    for _, w in ipairs(view and view.windows or {}) do
+      for _, layer in ipairs(w.layers or {}) do
+        for _, b in ipairs(layer.blocks or {}) do
+          local proc = rex.call("block.method", { session_id = s.session_id, block_id = b.block_id, method = "process" })
+          out[#out + 1] = { block_id = b.block_id, foreground = proc and proc.foreground }
+        end
+      end
+    end
+  end
+  return out' </dev/null 2>/dev/null | jq -r '.[] | "\(.block_id) \('"$fg_key"')"')
+record
+
+# サーバーが止まったら quit で抜け、次に zsh が起動したときにまた立ち上がる
+exec {fd}< <(
+  rex --autostart=false events --all --json 2>/dev/null |
+    jq --unbuffered -r 'select(.type == "session_event") | .payload as $p |
+      if $p.event.type == "session_view_changed" then "view \($p.session_id)"
+      elif $p.event.type == "block_event" and $p.event.payload.name == "process_changed" then
+        "process \($p.session_id) \($p.event.payload.block_id) \($p.event.payload.payload | '"$fg_key"')"
+      else empty end'
+  print quit
+)
+
+# セッションの切り替えでは、続けて切り替え先のタブが変わることがあるので、少し待ってから記録する
+pending=
+while true; do
+  if [[ -n $pending ]]; then
+    if ! read -t 0.2 -r -u $fd kind session block fg; then
+      pending=
+      record
+      continue
+    fi
+  else
+    read -r -u $fd kind session block fg || break
+  fi
+  case $kind in
+    view)
+      # 表示していないセッションの変更は、履歴には入れない
+      [[ -z $pending && $session == "$current" ]] && record
+      ;;
+    process)
+      if [[ -z $fg || ${foreground[$block]} != "$fg" ]]; then
+        foreground[$block]=$fg
+      elif [[ $session != "$current" ]]; then
+        current=$session
+        pending=1
+      fi
+      ;;
+    quit) break ;;
+  esac
+done

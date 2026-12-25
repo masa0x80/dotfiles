@@ -80,4 +80,6 @@ if [[ $TERM_PROGRAM == rex && -n $REX_BLOCK ]] && (( ${+commands[rex]} )); then
 
   # タブ名の先頭に左から何番目かを付ける常駐プロセスを起動する（動いていれば何もしない）
   (( ${+commands[rex-tab-numbers]} )) && (rex-tab-numbers &!) >/dev/null 2>&1
+  # 直前のペインに戻る prefix+ctrl+s のために、選択したペインの履歴を記録する常駐プロセスも起動する
+  (( ${+commands[rex-tab-history]} )) && (rex-tab-history &!) >/dev/null 2>&1
 fi

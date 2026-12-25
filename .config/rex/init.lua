@@ -14,9 +14,6 @@ local function pbind(keys, action, args)
 	end
 end
 
--- prefix を2回押すと ctrl+s をそのまま端末へ送る
-pbind("ctrl+s", "pane.send_key", { key = "ctrl+s" })
-
 ------------------------------------------------------------------------------
 -- Ghostty から持ってきたもの
 ------------------------------------------------------------------------------
@@ -89,8 +86,6 @@ rex.action({
 pbind({ "ctrl+i", "tab" }, "focus_next_keep_zoom")
 pbind("ctrl+o", "focus_previous_keep_zoom")
 
--- last_pane
--- 要確認: client.navigate.back はナビゲーション履歴を戻る動作なので、厳密な「直前のペイン」とは違うかもしれない
 pbind("ctrl+[Semicolon]", "client.navigate.back")
 
 -- swap_pane_*（Rex ではペインの移動）
@@ -306,6 +301,80 @@ rex.action({ name = "join_tab_previous", title = "Join Pane to Previous Tab", ru
 
 pbind({ "shift+[Comma]", "ctrl+shift+[Comma]" }, "join_tab_previous")
 pbind({ "shift+[Period]", "ctrl+shift+[Period]" }, "join_tab_next")
+
+-- last_pane (prefix+ctrl+s): 直前に選択していたペインに戻る。押すたびに直前の 2 つを往復する
+-- 別のタブや別のセッションのペインなら、タブやセッションごと切り替える
+-- 履歴は常駐している .bin/rex-tab-history が新しい順に「セッション ID 空白 ペイン ID」で記録する
+local PANE_HISTORY = os.getenv("HOME") .. "/.local/state/rex-tab-history/history"
+
+---@return table|nil ペインを含むタブ
+local function find_window(view, block_id)
+	for _, w in ipairs(view and view.windows or {}) do
+		for _, layer in ipairs(w.layers or {}) do
+			for _, b in ipairs(layer.blocks or {}) do
+				if b.block_id == block_id then
+					return w
+				end
+			end
+		end
+	end
+end
+
+rex.action({
+	name = "last_pane",
+	title = "Go to Last Pane (Any Tab or Session)",
+	run = function(_, _)
+		local cur = check(rex.session.view({}))
+		local cur_block
+		for _, w in ipairs(cur.windows or {}) do
+			if w.window_id == cur.active_window_id then
+				cur_block = w.focused_block_id
+			end
+		end
+
+		local file = io.open(PANE_HISTORY, "r")
+		if file == nil then
+			error(
+				"ペインの履歴がありません（rex-tab-history が動いていない可能性があります）",
+				0
+			)
+		end
+		local entries = {}
+		for line in file:lines() do
+			local session_id, block_id = line:match("^(%S+) (%S+)$")
+			if session_id ~= nil then
+				entries[#entries + 1] = { session_id = session_id, block_id = block_id }
+			end
+		end
+		file:close()
+
+		for _, e in ipairs(entries) do
+			-- 閉じられたペインやセッションは飛ばす
+			local w = e.block_id ~= cur_block
+				and find_window(rex.call("session.view", { session_id = e.session_id }), e.block_id)
+			if w then
+				-- タブごとの選択中のペインとズームは Rex が覚えているので、同じペインならタブの切り替えだけでよい
+				-- Rex はフォーカス移動でズームを解除するので、ズーム中なら移動先のペインをズームし直す
+				if w.focused_block_id ~= e.block_id then
+					check(rex.call("session.focus_block", e))
+					if w.tiled_zoomed_block_id ~= nil then
+						check(rex.call("session.zoom_block", {
+							session_id = e.session_id,
+							block_id = e.block_id,
+							zoom = true,
+						}))
+					end
+				end
+				if w.window_id ~= cur.active_window_id then
+					-- 表示の切り替えはクライアント自身のアクションに任せる
+					rex.client.queue("session.select", { session_id = e.session_id, window_id = w.window_id })
+				end
+				return
+			end
+		end
+	end,
+})
+pbind("ctrl+s", "last_pane")
 
 ------------------------------------------------------------------------------
 -- エージェント・UI・その他
