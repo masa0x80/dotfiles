@@ -70,7 +70,6 @@
   "render-markdown.nvim": { "branch": "main", "commit": "b3d6a251f7755a7095e637db387e2b8eb6964ca7" },
   "schemastore.nvim": { "branch": "main", "commit": "fedd44cc5302fb574bee8342e076df752d3873e8" },
   "screenkey.nvim": { "branch": "main", "commit": "16390931d847b1d5d77098daccac4e55654ac9e2" },
-  "sidekick.nvim": { "branch": "main", "commit": "53a2d3afa61e5fd2e17b270b5fa72e5493808304" },
   "snacks.nvim": { "branch": "main", "commit": "e620d0144be6c3fba16026e94a98d4a56d56f1d1" },
   "statuscol.nvim": { "branch": "main", "commit": "887b8a03ea3804628505c9002fd07bd06a3db2e0" },
   "todo-comments.nvim": { "branch": "main", "commit": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668" },
