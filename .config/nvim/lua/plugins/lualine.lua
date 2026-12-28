@@ -105,6 +105,15 @@ return {
 				},
 				tabline = {
 					lualine_a = {
+						-- Rexは左端のセルの色で余白を塗るので、左端に背景色のセパレーターを置く
+						{
+							function()
+								return " "
+							end,
+							padding = 0,
+							color = { bg = transparent_bg },
+							separator = { left = "", right = "" },
+						},
 						{
 							"tabs",
 							separator = { left = "", right = "" },
