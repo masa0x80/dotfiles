@@ -1177,29 +1177,6 @@
                         ]
                     },
                     {
-                        "description": "<Esc>",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
-                                            "^com\\.superlogical\\.rex$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "from": { "key_code": "escape" },
-                                "to": [
-                                    { "key_code": "escape" },
-                                    { "key_code": "japanese_eisuu" }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "<C-[> ▶ <Esc>（Raycast）",
                         "manipulators": [
                             {
@@ -1376,8 +1353,7 @@
                                     ]
                                 },
                                 "to": [
-                                    { "key_code": "escape" },
-                                    { "key_code": "japanese_eisuu" }
+                                    { "key_code": "escape" }
                                 ],
                                 "type": "basic"
                             }
