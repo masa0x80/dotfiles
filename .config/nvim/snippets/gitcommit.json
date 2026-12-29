@@ -105,6 +105,6 @@
   },
   "init": {
     "prefix": "cm-init",
-    "body": ["🎉 Initial commit"]
+    "body": ["🌱 Initial commit"]
   }
 }
