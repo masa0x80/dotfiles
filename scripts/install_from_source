@@ -1,0 +1,57 @@
+#!/bin/bash
+set -euo pipefail
+
+# 配布物のない自作アプリを、ソースからビルドして入れる。更新があればビルドし直す
+# NOTE: アプリのバージョンは固定なので、インストールしたコミットを記録して更新の有無を判定する
+#
+# Usage: install_from_source <repository> <make target> <installed executable>
+
+name=$1
+target=$2
+executable=$3
+
+dir="${GHQ_ROOT:-$HOME/.ghq}/github.com/masa0x80/$name"
+stamp="${XDG_STATE_HOME:-$HOME/.local/state}/$name/installed-revision"
+
+is_clean_main() {
+  [ "$(git -C "$dir" branch --show-current)" = main ] &&
+    [ -z "$(git -C "$dir" status --porcelain)" ]
+}
+
+update_source() {
+  # 開発中の変更を壊さないように、変更のない main だけを更新する
+  is_clean_main || return 1
+  # リモートがなければ、手元の main をそのまま使う
+  git -C "$dir" remote get-url origin >/dev/null 2>&1 || return 0
+  git -C "$dir" fetch --quiet origin main &&
+    git -C "$dir" merge --quiet --ff-only FETCH_HEAD
+}
+
+# 非公開のリポジトリーなどで、認証情報の入力待ちにならないようにする
+export GIT_TERMINAL_PROMPT=0
+
+if [ ! -d "$dir" ]; then
+  if ! git clone "https://github.com/masa0x80/$name.git" "$dir"; then
+    echo "WARNING: Could not clone $name. Skipped." >&2
+    exit 0
+  fi
+elif ! update_source; then
+  echo "Could not update $dir (local changes, not on main, diverged or offline)." >&2
+  # インストール済みなら今のものを使い続ける
+  if [ -x "$executable" ]; then exit 0; fi
+fi
+
+revision=$(git -C "$dir" rev-parse HEAD)
+if [ -x "$executable" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$revision" ]; then
+  echo "$name is up to date."
+  exit 0
+fi
+
+# NOTE: 親の make の jobserver を引き継ぐと警告がでるので、MAKEFLAGS を外す
+env -u MAKEFLAGS -u MFLAGS make -C "$dir" "$target"
+
+# 未コミットの変更を含むビルドは記録せず、次回ビルドし直す
+if is_clean_main; then
+  mkdir -p "$(dirname "$stamp")"
+  echo "$revision" >"$stamp"
+fi

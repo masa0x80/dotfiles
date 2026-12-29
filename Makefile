@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon navi herdr sheldon claude terminfo
+install: mise-update bat silicon navi herdr sheldon claude monaca-ime terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -150,6 +150,12 @@ terminfo:
 .PHONY: claude
 claude:
 	./scripts/claude
+
+# 未インストールか、更新がある場合だけ、ビルドしてインストールする
+.PHONY: monaca-ime
+monaca-ime: bootstrap
+	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source monaca-ime install \
+		"$(HOME)/Library/Input Methods/MonacaIME.app/Contents/MacOS/MonacaIME"
 
 .PHONY: herdr
 herdr: bootstrap
