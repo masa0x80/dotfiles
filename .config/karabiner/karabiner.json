@@ -4,34 +4,6 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "meltype: 日本語モード中の <C-;> ▶ F10（変換中なら半角英数）",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "input_sources": [
-                                            {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
-                                            }
-                                        ],
-                                        "type": "input_source_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "semicolon",
-                                    "modifiers": { "mandatory": ["control"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "f10",
-                                        "modifiers": ["fn"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "grave_accent",
                         "manipulators": [
                             {
@@ -94,10 +66,19 @@
                                         "type": "frontmost_application_if"
                                     },
                                     {
+                                        "input_sources": [
+                                            {
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
+                                            }
+                                        ],
+                                        "type": "input_source_unless"
+                                    },
+                                    {
                                         "name": "ctrl_g",
                                         "type": "variable_unless",
                                         "value": 1
                                     }
+
                                 ],
                                 "from": {
                                     "key_code": "h",
@@ -151,6 +132,14 @@
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
+                                    },
+                                    {
+                                        "input_sources": [
+                                            {
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
+                                            }
+                                        ],
+                                        "type": "input_source_unless"
                                     }
                                 ],
                                 "from": {
@@ -173,6 +162,14 @@
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
+                                    },
+                                    {
+                                        "input_sources": [
+                                            {
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
+                                            }
+                                        ],
+                                        "type": "input_source_unless"
                                     }
                                 ],
                                 "from": {
@@ -465,6 +462,14 @@
                                             "^com\\.microsoft\\.Powerpoint$"
                                         ],
                                         "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "input_sources": [
+                                            {
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
+                                            }
+                                        ],
+                                        "type": "input_source_unless"
                                     }
                                 ],
                                 "from": {
@@ -536,7 +541,7 @@
                                     {
                                         "input_sources": [
                                             {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
                                             }
                                         ],
                                         "type": "input_source_unless"
@@ -566,7 +571,7 @@
                                     {
                                         "input_sources": [
                                             {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
                                             }
                                         ],
                                         "type": "input_source_unless"
@@ -602,7 +607,7 @@
                                     {
                                         "input_sources": [
                                             {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
                                             }
                                         ],
                                         "type": "input_source_unless"
@@ -633,7 +638,7 @@
                                     {
                                         "input_sources": [
                                             {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
                                             }
                                         ],
                                         "type": "input_source_unless"
@@ -761,7 +766,7 @@
                                     {
                                         "input_sources": [
                                             {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
                                             }
                                         ],
                                         "type": "input_source_unless"
@@ -790,7 +795,7 @@
                                     {
                                         "input_sources": [
                                             {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
                                             }
                                         ],
                                         "type": "input_source_unless"
@@ -909,6 +914,14 @@
                                             "^com\\.microsoft\\.Outlook$"
                                         ],
                                         "type": "frontmost_application_if"
+                                    },
+                                    {
+                                        "input_sources": [
+                                            {
+                                                "input_mode_id": "^io\\.github\\.masa0x80\\.inputmethod\\.Monaca\\.Japanese$"
+                                            }
+                                        ],
+                                        "type": "input_source_unless"
                                     }
                                 ],
                                 "from": {
@@ -1045,16 +1058,6 @@
                                 "type": "basic"
                             },
                             {
-                                "conditions": [
-                                    {
-                                        "input_sources": [
-                                            {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
-                                            }
-                                        ],
-                                        "type": "input_source_unless"
-                                    }
-                                ],
                                 "from": {
                                     "key_code": "right_command",
                                     "modifiers": { "optional": ["any"] }
@@ -1064,39 +1067,11 @@
                                 "type": "basic"
                             },
                             {
-                                "conditions": [
-                                    {
-                                        "input_sources": [
-                                            {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
-                                            }
-                                        ],
-                                        "type": "input_source_unless"
-                                    }
-                                ],
                                 "from": {
                                     "key_code": "quote",
                                     "modifiers": { "mandatory": ["control"] }
                                 },
                                 "to": [{ "key_code": "japanese_kana" }],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "input_sources": [
-                                            {
-                                                "input_mode_id": "^io\\.github\\.yksr-melt\\.inputmethod\\.Meltype\\.Japanese$"
-                                            }
-                                        ],
-                                        "type": "input_source_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "quote",
-                                    "modifiers": { "mandatory": ["control"] }
-                                },
-                                "to": [{ "key_code": "right_command" }],
                                 "type": "basic"
                             }
                         ]
