@@ -222,10 +222,6 @@
 "~/.config/mise/default-npm-packages" = { source = ".config/mise/default-npm-packages", mode = "symlink" }
 "~/.config/mise/default-python-packages" = { source = ".config/mise/default-python-packages", mode = "symlink" }
 
-# NOTE: Meltypeはconfig.jsonをrenameで置き換えて保存し、ファイル単位のsymlinkを壊すので、ディレクトリーごとsymlinkする
-#       学習データ(conversions.json, languages.json)や生成される config.schema.json は .config/.gitignore で除外する
-"~/Library/Application Support/Meltype" = { source = ".config/meltype", mode = "symlink" }
-
 # }}}
 
 # macOS defaults {{{
@@ -466,11 +462,9 @@ auth       sufficient     pam_tid.so
 pre-packages = "brew trust --tap daipeihust/tap ryooooooga/tap hanasuke/moralerspace"
 # 以下は mise で扱えないのでbrewで直接入れる
 # - im-select の formula は sha256 が空で mise が評価できない
-# - meltype: tapリポジトリー名が homebrewk* ではないので、URLを明示してtapして入れる
 # NOTE: [bootstrap.packages] に無いので `make brew-prune` では削除対象になる（次の make で入れ直される）
 post-packages = [
   "brew list --formula im-select >/dev/null 2>&1 || brew install daipeihust/tap/im-select",
-  "brew list --cask meltype >/dev/null 2>&1 || { brew tap yksr-melt/meltype https://github.com/yksr-melt/Meltype.git && brew install --cask yksr-melt/meltype/meltype; }",
 ]
 post-dotfiles = "mkdir -p ~/ScreenShots"
 # macOS設定を再起動なしで即時反映する
