@@ -157,10 +157,12 @@ monaca-ime: bootstrap
 	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source monaca-ime install \
 		"$(HOME)/Library/Input Methods/MonacaIME.app/Contents/MacOS/MonacaIME"
 
+# 環境変数 LOCAL_CODESIGN_IDENTITY の証明書で署名する。未設定ならアドホック署名になる
 # NOTE: Railgun の make install は終了させるだけなので、起動し直す make run を使う
 .PHONY: railgun
 railgun: bootstrap
-	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source railgun run \
+	GHQ_ROOT="$(GHQ_ROOT)" $(if $(LOCAL_CODESIGN_IDENTITY),CODESIGN_IDENTITY="$(LOCAL_CODESIGN_IDENTITY)") \
+		./scripts/install_from_source railgun run \
 		/Applications/Railgun.app/Contents/MacOS/Railgun
 
 .PHONY: herdr

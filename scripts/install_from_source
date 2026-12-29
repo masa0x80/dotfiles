@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # 配布物のない自作アプリを、ソースからビルドして入れる。更新があればビルドし直す
-# NOTE: アプリのバージョンは固定なので、インストールしたコミットを記録して更新の有無を判定する
+# NOTE: アプリのバージョンは固定なので、インストールしたコミットと署名の証明書を記録して更新の有無を判定する
 #
 # Usage: install_from_source <repository> <make target> <installed executable>
 
@@ -41,7 +41,8 @@ elif ! update_source; then
   if [ -x "$executable" ]; then exit 0; fi
 fi
 
-revision=$(git -C "$dir" rev-parse HEAD)
+# 署名に使う証明書が変わったときもビルドし直す
+revision="$(git -C "$dir" rev-parse HEAD)${CODESIGN_IDENTITY:+ $CODESIGN_IDENTITY}"
 if [ -x "$executable" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$revision" ]; then
   echo "$name is up to date."
   exit 0
