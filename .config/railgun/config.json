@@ -1,0 +1,19 @@
+{
+  "clipboard": {
+    "enabled": true,
+    "excludedBundleIDs": [
+      "com.1password.1password",
+      "com.agilebits.onepassword7",
+      "com.bitwarden.desktop",
+      "com.apple.Passwords",
+      "com.apple.keychainaccess"
+    ],
+    "maxDays": 30,
+    "maxItems": 500
+  },
+  "hotkeys": {
+    "launcher": "cmd+space"
+  },
+  "scriptDirectories": ["~/.config/railgun/scripts"],
+  "snippetExpansion": true
+}
