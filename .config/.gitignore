@@ -40,13 +40,6 @@
 !/karabiner/karabiner.json
 !/karabiner/.editorconfig
 
-!/herdr
-/herdr/*
-!/herdr/config.toml
-!/herdr/plugins
-/herdr/plugins/*
-!/herdr/plugins/workspace-tools/
-
 !/starship/
 !/starship.toml
 

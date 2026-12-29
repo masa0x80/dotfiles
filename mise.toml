@@ -66,7 +66,6 @@
 "brew:mise" = "latest" # brew版のmise前提の処理用に入れておく
 "brew:starship" = "latest"
 "brew:sheldon" = "latest"
-"brew:herdr" = "latest"
 "brew:lazygit" = "latest"
 "brew:direnv" = "latest"
 "brew:navi" = "latest"
@@ -191,7 +190,6 @@
 "~/.config/ghostty" = { source = ".config/ghostty", mode = "symlink" }
 "~/.config/git" = { source = ".config/git", mode = "symlink" }
 "~/.config/hadolint.yaml" = { source = ".config/hadolint.yaml", mode = "symlink" }
-"~/.config/herdr" = { source = ".config/herdr", mode = "symlink" }
 "~/.config/irb" = { source = ".config/irb", mode = "symlink" }
 "~/.config/karabiner" = { source = ".config/karabiner", mode = "symlink" }
 "~/.config/lazygit" = { source = ".config/lazygit", mode = "symlink" }

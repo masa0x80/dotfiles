@@ -72,8 +72,8 @@ local tab_keymaps = {
 	{ suffix = "p", action = "<Cmd>tablast<CR>", desc = "tablast" },
 }
 
-local herdr_prefix = "<C-s>"
-for _, k in ipairs({ "<C-t>", herdr_prefix }) do
+local rex_prefix = "<C-s>"
+for _, k in ipairs({ "<C-t>", rex_prefix }) do
 	for _, km in ipairs(tab_keymaps) do
 		map("n", k .. km.suffix, km.action, { desc = km.desc })
 	end

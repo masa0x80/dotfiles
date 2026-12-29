@@ -380,7 +380,7 @@ pbind("ctrl+s", "last_pane")
 -- エージェント・UI・その他
 ------------------------------------------------------------------------------
 
--- _misc セッションを開く（なければ作る）。herdr の ctrl+q (workspace-tools.misc) に相当
+-- _misc セッションを開く（なければ作る）
 -- 他のアプリからは Karabiner が Rex を前面に出してから ctrl+cmd+p を送る
 local MISC_SESSION = "_misc"
 rex.action({
