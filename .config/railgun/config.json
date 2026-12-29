@@ -1,19 +1,41 @@
 {
-  "clipboard": {
-    "enabled": true,
-    "excludedBundleIDs": [
+  "clipboard" : {
+    "enabled" : true,
+    "excludedBundleIDs" : [
       "com.1password.1password",
       "com.agilebits.onepassword7",
       "com.bitwarden.desktop",
       "com.apple.Passwords",
       "com.apple.keychainaccess"
     ],
-    "maxDays": 30,
-    "maxItems": 500
+    "maxDays" : 30,
+    "maxItems" : 500
   },
-  "hotkeys": {
-    "launcher": "cmd+space"
+  "hotkeys" : {
+    "launcher" : "cmd+space"
   },
-  "scriptDirectories": ["~/.config/railgun/scripts"],
-  "snippetExpansion": true
+  "scriptDirectories" : [
+    "~/.config/railgun/scripts"
+  ],
+  "shortcuts" : {
+    "app:/System/Applications/System Settings.app" : {
+      "alias" : "preferences"
+    },
+    "command:calendar" : {
+      "hotkey" : "ctrl+shift+cmd+;"
+    },
+    "command:clipboard" : {
+      "hotkey" : "ctrl+cmd+v"
+    },
+    "command:dictionary" : {
+      "alias" : "d"
+    },
+    "command:reminders" : {
+      "hotkey" : "ctrl+cmd+t"
+    },
+    "command:snippets" : {
+      "hotkey" : "ctrl+cmd+s"
+    }
+  },
+  "snippetExpansion" : true
 }
