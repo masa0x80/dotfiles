@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon navi herdr sheldon claude monaca-ime terminfo
+install: mise-update bat silicon navi herdr sheldon claude monaca-ime railgun terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -156,6 +156,12 @@ claude:
 monaca-ime: bootstrap
 	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source monaca-ime install \
 		"$(HOME)/Library/Input Methods/MonacaIME.app/Contents/MacOS/MonacaIME"
+
+# NOTE: Railgun の make install は終了させるだけなので、起動し直す make run を使う
+.PHONY: railgun
+railgun: bootstrap
+	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source railgun run \
+		/Applications/Railgun.app/Contents/MacOS/Railgun
 
 .PHONY: herdr
 herdr: bootstrap
