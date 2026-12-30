@@ -1,4 +1,5 @@
 {
   "glass": "regular",
-  "hotkey": "ctrl+cmd+."
+  "hotkey": "ctrl+cmd+.",
+  "autoCollapseSeconds": 5
 }
