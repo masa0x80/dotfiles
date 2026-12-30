@@ -127,7 +127,6 @@
 
 # Casks
 "brew-cask:altair-graphql-client" = "latest"
-"brew-cask:alt-tab" = "latest"
 "brew-cask:1password" = "latest"
 "brew-cask:box-drive" = "latest"
 "brew-cask:claude" = "latest"
