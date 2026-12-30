@@ -1,18 +1,14 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Transfer norikae
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Jorudan
-# @raycast.icon 🚂
-#
-# @raycast.description Open transfer guide
-# @raycast.author KIMURA Masayuki
-#
-# @raycast.argument1 { "type": "text", "placeholder": "駅1", "optional": true }
-# @raycast.argument2 { "type": "text", "placeholder": "駅2", "optional": true }
+# [railgun]
+# title = "Transfer norikae"
+# packageName = "Jorudan"
+# icon = "🚂"
+# description = "Open transfer guide"
+# author = "KIMURA Masayuki"
+# arguments = [
+#   { placeholder = "駅1", optional = true },
+#   { placeholder = "駅2", optional = true },
+# ]
 
 open "https://www.jorudan.co.jp/norikae/cgi/nori.cgi?eki1=$1&eki2=$2"

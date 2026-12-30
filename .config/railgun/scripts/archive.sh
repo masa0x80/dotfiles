@@ -1,15 +1,10 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Web Archive
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName 魚拓
-# @raycast.icon 📜
-#
-# @raycast.author KIMURA Masayuki
+# [railgun]
+# title = "Web Archive"
+# packageName = "魚拓"
+# icon = "📜"
+# author = "KIMURA Masayuki"
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit

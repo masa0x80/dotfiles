@@ -1,17 +1,11 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Delete url hash [=#]
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Browser
-# @raycast.icon ✂️
-#
-# Documentation:
-# @raycast.description Delete url hash
-# @raycast.author KIMURA Masayuki
+# [railgun]
+# title = "Delete url hash [=#]"
+# packageName = "Browser"
+# icon = "✂️"
+# description = "Delete url hash"
+# author = "KIMURA Masayuki"
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit

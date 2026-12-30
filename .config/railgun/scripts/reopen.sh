@@ -1,18 +1,20 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Reopen Current Page URL ;re
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Browser
-# @raycast.icon 🔄
-#
-# @raycast.description This script reopen URL of currently opened page.
-# @raycast.author KIMURA Masayuki
-#
-# @raycast.argument1 { "type": "dropdown", "data": [{"title": "Brave", "value": "Brave Browser"}, {"title": "Chrome", "value": "Google Chrome"}, {"title": "Edge", "value": "Microsoft Edge"}, {"title": "Safari", "value": "Safari"}, {"title": "Vivaldi", "value": "Vivaldi"}], "placeholder": "Safari", "optional": true }
+# [railgun]
+# title = "Reopen Current Page URL ;re"
+# packageName = "Browser"
+# icon = "🔄"
+# description = "This script reopen URL of currently opened page."
+# author = "KIMURA Masayuki"
+# arguments = [
+#   { placeholder = "Safari", optional = true, choices = [
+#     { title = "Brave", value = "Brave Browser" },
+#     { title = "Chrome", value = "Google Chrome" },
+#     { title = "Edge", value = "Microsoft Edge" },
+#     "Safari",
+#     "Vivaldi",
+#   ] },
+# ]
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit

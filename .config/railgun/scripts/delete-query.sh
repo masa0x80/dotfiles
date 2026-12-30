@@ -1,16 +1,11 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Delete query string [=?]
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Browser
-# @raycast.icon ✂️
-#
-# @raycast.description Delete query string
-# @raycast.author KIMURA Masayuki
+# [railgun]
+# title = "Delete query string [=?]"
+# packageName = "Browser"
+# icon = "✂️"
+# description = "Delete query string"
+# author = "KIMURA Masayuki"
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit

@@ -1,16 +1,11 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Amazon URL shortener [==]
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Amazon
-# @raycast.icon ✂️
-#
-# @raycast.description Amazon URL shortener
-# @raycast.author KIMURA Masayuki
+# [railgun]
+# title = "Amazon URL shortener [==]"
+# packageName = "Amazon"
+# icon = "✂️"
+# description = "Amazon URL shortener"
+# author = "KIMURA Masayuki"
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit

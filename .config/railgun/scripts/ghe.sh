@@ -1,19 +1,15 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title GHE
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName GHE
-# @raycast.icon 🚀
-#
-# @raycast.description Open GHE Org/Repository page
-# @raycast.author KIMURA Masayuki
-#
-# @raycast.argument1 { "type": "text", "placeholder": "Org", "optional": false }
-# @raycast.argument2 { "type": "text", "placeholder": "Repository", "optional": true }
+# [railgun]
+# title = "GHE"
+# packageName = "GHE"
+# icon = "🚀"
+# description = "Open GHE Org/Repository page"
+# author = "KIMURA Masayuki"
+# arguments = [
+#   { placeholder = "Org" },
+#   { placeholder = "Repository", optional = true },
+# ]
 
 if [ -z "$GHE_BASE_URL" ]; then
   echo "Error: GHE_BASE_URL not set."

@@ -1,16 +1,11 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Add bookmark ;ab
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Obsidian Bookmarks
-# @raycast.icon 🔖
-#
-# @raycast.description Save the web page as a bookmark in Obsidian
-# @raycast.author KIMURA Masayuki
+# [railgun]
+# title = "Add bookmark ;ab"
+# packageName = "Obsidian Bookmarks"
+# icon = "🔖"
+# description = "Save the web page as a bookmark in Obsidian"
+# author = "KIMURA Masayuki"
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit

@@ -1,19 +1,21 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title Copy Current Page URL (Human-readable) ;ch
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Clipboard
-# @raycast.icon 📋
-#
-# @raycast.description This script copies URL of currently opened page clipboard.
-# @raycast.author KIMURA Masayuki
-#
-# @raycast.argument1 { "type": "dropdown", "data": [{"title": "trimmedTitle", "value": "trim"}, {"title": "rawTitle", "value": "raw"}], "placeholder": "trimmedTitle", "optional": true }
-# @raycast.argument2 { "type": "dropdown", "data": [{"title": "Brave", "value": "Brave Browser"}, {"title": "Chrome", "value": "Google Chrome"}, {"title": "Edge", "value": "Microsoft Edge"}, {"title": "Safari", "value": "Safari"}, {"title": "Vivaldi", "value": "Vivaldi"}], "placeholder": "Safari", "optional": true }
+# [railgun]
+# title = "Copy Current Page URL (Human-readable) ;ch"
+# packageName = "Clipboard"
+# icon = "📋"
+# description = "This script copies URL of currently opened page clipboard."
+# author = "KIMURA Masayuki"
+# arguments = [
+#   { placeholder = "trimmedTitle", optional = true, choices = [{ title = "trimmedTitle", value = "trim" }, { title = "rawTitle", value = "raw" }] },
+#   { placeholder = "Safari", optional = true, choices = [
+#     { title = "Brave", value = "Brave Browser" },
+#     { title = "Chrome", value = "Google Chrome" },
+#     { title = "Edge", value = "Microsoft Edge" },
+#     "Safari",
+#     "Vivaldi",
+#   ] },
+# ]
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit

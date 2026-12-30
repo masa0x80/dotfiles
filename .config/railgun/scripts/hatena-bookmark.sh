@@ -1,16 +1,11 @@
 #!/usr/bin/env zsh
 
-# Required parameters:
-# @raycast.schemaVersion 1
-# @raycast.title B! entry page
-# @raycast.mode silent
-#
-# Optional parameters:
-# @raycast.packageName Hatena Bookmark
-# @raycast.icon images/bookmark-logo.png
-#
-# @raycast.description Jump to B! entry page about current page.
-# @raycast.author KIMURA Masayuki
+# [railgun]
+# title = "B! entry page"
+# packageName = "Hatena Bookmark"
+# icon = "images/bookmark-logo.png"
+# description = "Jump to B! entry page about current page."
+# author = "KIMURA Masayuki"
 
 CURRENT_DIR=$(
   cd "$(dirname "$0")" || exit
