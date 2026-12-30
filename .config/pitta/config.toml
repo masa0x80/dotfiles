@@ -1,0 +1,64 @@
+# Pitta の設定。編集した後は、設定画面の「再読み込み」を押すと反映されます
+
+# ウインドウの間と画面の端に空ける幅（pt）
+gap = 3
+# 2 分割を繰り返したとき、1/2 → 2/3 → 1/3 と大きさを変えるか
+cyclesSizes = true
+# ディスプレイを移すとき、カーソルも一緒に動かすか
+movesCursor = true
+# 画面の端へのドラッグで配置するか
+dragSnapping = true
+# 上端へドラッグしたとき: "topHalf" / "maximize"
+topSnap = "topHalf"
+# 下端へドラッグしたとき: "bottomHalf" / "thirds"
+bottomSnap = "bottomHalf"
+# 最前面にある間、Pitta を無効にするアプリ
+excludedBundleIDs = []
+
+# "" は割り当てなし。行を消すと既定の割り当てになります
+[hotkeys]
+# 2 分割
+leftHalf = "ctrl+cmd+left" # 左半分
+rightHalf = "ctrl+cmd+right" # 右半分
+topHalf = "ctrl+cmd+up" # 上半分
+bottomHalf = "ctrl+cmd+down" # 下半分
+centerHalf = "ctrl+cmd+m" # 中央半分
+
+# サイズと位置
+maximize = "ctrl+cmd+return" # 最大化
+almostMaximize = "ctrl+option+m" # ほぼ最大化
+maximizeHeight = "ctrl+shift+cmd+up" # 高さだけ最大化
+larger = "ctrl+cmd+=" # 大きくする
+smaller = "ctrl+cmd+-" # 小さくする
+center = "ctrl+option+c" # 中央に移動
+restore = "ctrl+cmd+r" # 元に戻す
+
+# ディスプレイ
+nextDisplay = "ctrl+cmd+]" # 次のディスプレイへ
+previousDisplay = "ctrl+cmd+[" # 前のディスプレイへ
+
+# 4 分割
+topLeft = "ctrl+option+u" # 左上
+topRight = "ctrl+option+o" # 右上
+bottomLeft = "ctrl+option+n" # 左下
+bottomRight = "ctrl+option+." # 右下
+
+# 3 分割
+firstThird = "shift+cmd+left" # 左 1/3
+centerThird = "" # 中央 1/3
+lastThird = "shift+cmd+right" # 右 1/3
+firstTwoThirds = "" # 左 2/3
+centerTwoThirds = "" # 中央 2/3
+lastTwoThirds = "" # 右 2/3
+
+# 縦に 4 分割
+firstFourth = "ctrl+option+j" # 左端 1/4
+secondFourth = "ctrl+option+k" # 左から 2 番目 1/4
+thirdFourth = "ctrl+option+l" # 左から 3 番目 1/4
+lastFourth = "ctrl+option+;" # 右端 1/4
+
+# 隣へ移動
+moveLeft = "ctrl+option+left" # 左隣へ
+moveRight = "ctrl+option+right" # 右隣へ
+moveUp = "ctrl+option+up" # 上隣へ
+moveDown = "ctrl+option+down" # 下隣へ
