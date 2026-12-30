@@ -9,6 +9,8 @@
 
 emulate -L zsh
 setopt extended_glob
+# 起動したディレクトリーの mise.toml が未信頼だと mise の shim 経由の jq が失敗するので、ホームに移動しておく
+cd ~ || exit 1
 # Nerd Font の数字の範囲指定やラベルの切り出しを文字単位で行う
 [[ ${LC_ALL:-${LC_CTYPE:-$LANG}} == *(#i)utf(-|)8* ]] || export LC_ALL=en_US.UTF-8
 
