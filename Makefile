@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon navi sheldon claude monaca-ime railgun pitta patan terminfo
+install: mise-update bat silicon navi sheldon claude monaca-ime railgun pitta patan shutatan terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -161,8 +161,9 @@ monaca-ime: bootstrap
 railgun: APP_NAME := Railgun
 pitta: APP_NAME := Pitta
 patan: APP_NAME := Patan
-.PHONY: railgun pitta patan
-railgun pitta patan: bootstrap
+shutatan: APP_NAME := Shutatan
+.PHONY: railgun pitta patan shutatan
+railgun pitta patan shutatan: bootstrap
 	GHQ_ROOT="$(GHQ_ROOT)" $(if $(LOCAL_CODESIGN_IDENTITY),CODESIGN_IDENTITY="$(LOCAL_CODESIGN_IDENTITY)") \
 		./scripts/install_from_source $@ run \
 		/Applications/$(APP_NAME).app/Contents/MacOS/$(APP_NAME)

@@ -204,6 +204,7 @@
 "~/.config/ripgrep" = { source = ".config/ripgrep", mode = "symlink" }
 "~/.config/rubocop" = { source = ".config/rubocop", mode = "symlink" }
 "~/.config/sheldon" = { source = ".config/sheldon", mode = "symlink" }
+"~/.config/shutatan" = { source = ".config/shutatan", mode = "symlink" }
 "~/.config/silicon" = { source = ".config/silicon", mode = "symlink" }
 "~/.config/starship" = { source = ".config/starship", mode = "symlink" }
 "~/.config/starship.toml" = { source = ".config/starship.toml", mode = "symlink" }
