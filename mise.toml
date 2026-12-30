@@ -199,6 +199,7 @@
 "~/.config/npm" = { source = ".config/npm", mode = "symlink" }
 "~/.config/nvim" = { source = ".config/nvim", mode = "symlink" }
 "~/.config/pgcli" = { source = ".config/pgcli", mode = "symlink" }
+"~/.config/pitta" = { source = ".config/pitta", mode = "symlink" }
 "~/.config/pry" = { source = ".config/pry", mode = "symlink" }
 "~/.config/railgun" = { source = ".config/railgun", mode = "symlink" }
 "~/.config/rex" = { source = ".config/rex", mode = "symlink" }
