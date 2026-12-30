@@ -30,6 +30,9 @@
     "command:dictionary" : {
       "alias" : "d"
     },
+    "command:new-reminder" : {
+      "hotkey" : "ctrl+shift+cmd+t"
+    },
     "command:reminders" : {
       "hotkey" : "ctrl+cmd+t"
     },
