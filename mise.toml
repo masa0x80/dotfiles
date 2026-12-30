@@ -200,7 +200,6 @@
 "~/.config/pgcli" = { source = ".config/pgcli", mode = "symlink" }
 "~/.config/pitta" = { source = ".config/pitta", mode = "symlink" }
 "~/.config/pry" = { source = ".config/pry", mode = "symlink" }
-"~/.config/railgun" = { source = ".config/railgun", mode = "symlink" }
 "~/.config/rex" = { source = ".config/rex", mode = "symlink" }
 "~/.config/ripgrep" = { source = ".config/ripgrep", mode = "symlink" }
 "~/.config/rubocop" = { source = ".config/rubocop", mode = "symlink" }
@@ -218,6 +217,10 @@
 "~/.config/mise/default-gems" = { source = ".config/mise/default-gems", mode = "symlink" }
 "~/.config/mise/default-npm-packages" = { source = ".config/mise/default-npm-packages", mode = "symlink" }
 "~/.config/mise/default-python-packages" = { source = ".config/mise/default-python-packages", mode = "symlink" }
+
+# NOTE: ~/.config/railgun/config.toml は dotfiles.local で管理するので、ファイル単位でsymlinkする
+"~/.config/railgun/scripts" = { source = ".config/railgun/scripts", mode = "symlink" }
+"~/.config/railgun/snippets.toml" = { source = ".config/railgun/snippets.toml", mode = "symlink" }
 
 # }}}
 
