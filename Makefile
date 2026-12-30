@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon navi sheldon claude monaca-ime railgun terminfo
+install: mise-update bat silicon navi sheldon claude monaca-ime railgun pitta patan terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -157,9 +157,12 @@ monaca-ime: bootstrap
 		"$(HOME)/Library/Input Methods/MonacaIME.app/Contents/MacOS/MonacaIME"
 
 # 環境変数 LOCAL_CODESIGN_IDENTITY の証明書で署名する。未設定ならアドホック署名になる
-# NOTE: Railgun の make install は終了させるだけなので、起動し直す make run を使う
-.PHONY: railgun
-railgun: bootstrap
+# NOTE: make install は終了させるだけなので、起動し直す make run を使う
+railgun: APP_NAME := Railgun
+pitta: APP_NAME := Pitta
+patan: APP_NAME := Patan
+.PHONY: railgun pitta patan
+railgun pitta patan: bootstrap
 	GHQ_ROOT="$(GHQ_ROOT)" $(if $(LOCAL_CODESIGN_IDENTITY),CODESIGN_IDENTITY="$(LOCAL_CODESIGN_IDENTITY)") \
-		./scripts/install_from_source railgun run \
-		/Applications/Railgun.app/Contents/MacOS/Railgun
+		./scripts/install_from_source $@ run \
+		/Applications/$(APP_NAME).app/Contents/MacOS/$(APP_NAME)
