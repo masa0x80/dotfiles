@@ -21,39 +21,22 @@ _export_starship_face() {
 }
 add-zsh-hook precmd _export_starship_face
 
-# Rex のタブ名を「プログラム名 + $(current_dir)」にする
+# Rex のタブ名を、$(current_dir) が A/B のときに「B ‹ A」とする
 # OSC のタイトルを使うとツールバーやペインヘッダーの表示まで変わるので、タブ（Rex の window）のラベルだけを書き換える
 if [[ $TERM_PROGRAM == rex && -n $REX_BLOCK ]] && (( ${+commands[rex]} )); then
-  # current_dir は git を叩くので CWD が変わったときだけ計算し直す
-  _rex_tab_dir() {
-    if [[ $PWD != "$_rex_tab_last_pwd" ]]; then
-      _rex_tab_last_pwd=$PWD
-      _rex_tab_cwd=$(current_dir 2>/dev/null)
-    fi
-  }
-  _rex_tab_rename() {
-    local label="${1//[[:cntrl:]]/} $_rex_tab_cwd"
-    [[ $label == "$_rex_tab_label" ]] && return
+  _rex_tab_precmd() {
+    # current_dir は git を叩くので CWD が変わったときだけ計算し直す
+    [[ $PWD == "$_rex_tab_last_pwd" ]] && return
+    _rex_tab_last_pwd=$PWD
+    local dir=$(current_dir 2>/dev/null)
+    local label=${dir#*/} parent=${dir%%/*}
+    [[ -n $label && -n $parent ]] && label+=" ‹ $parent"
+    label=${${label:-$dir}//[[:cntrl:]]/}
+    [[ -n $label && $label != "$_rex_tab_label" ]] || return
     _rex_tab_label=$label
     (rex window rename "$label" &) >/dev/null 2>&1
   }
-  _rex_tab_precmd() {
-    _rex_tab_dir
-    _rex_tab_rename zsh
-  }
-  _rex_tab_preexec() {
-    _rex_tab_dir
-    # 先頭の環境変数代入や sudo などは飛ばしてコマンド名を取る
-    local -a words=(${(z)1})
-    local w
-    for w in $words; do
-      [[ $w == *=* || $w == (sudo|env|command|builtin|exec|nohup|time) ]] && continue
-      _rex_tab_rename ${w:t}
-      return
-    done
-  }
   add-zsh-hook precmd _rex_tab_precmd
-  add-zsh-hook preexec _rex_tab_preexec
 
   # タブ名の先頭に左から何番目かを付ける常駐プロセスを起動する（動いていれば何もしない）
   (( ${+commands[rex-tab-numbers]} )) && (rex-tab-numbers &!) >/dev/null 2>&1

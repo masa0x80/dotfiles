@@ -1,9 +1,10 @@
 #!/usr/bin/env zsh
-# Rex のタブ（window）のラベルの先頭に、prefix+数字で飛べるタブの番号を Nerd Font の四角数字（󰎤 など）で付け続ける
+# Rex のタブ（window）のラベルの先頭に、prefix+数字で飛べるタブの番号を Nerd Font の四角数字で付け続ける
 # 左から 7 つは 1〜7、右から 3 つは左から 8・9・0（init.lua の tab_goto_from_right と同じ割り当て）
 # 両方に当たるタブ（タブが 9 つ以下のとき）は右からの番号を付け、どちらにも当たらないタブには付けない
-# 番号の前には、そのタブのペインで動いている Claude Code の状態をアイコンで付ける
-# （Claude Code が OSC 7501 で Rex に報告する状態。タブに複数あるときは blocked > error > working > done > idle の順で優先する）
+# タブのペインで Claude Code が動いていれば塗りつぶし（󰎤 など）、動いていなければ枠線だけ（󰎦 など）の番号にする
+# さらに Claude Code が入力を求めているときだけ、番号の前にアイコンを付ける
+# （どちらも Claude Code が OSC 7501 で Rex に報告する状態で判断する。終了すると報告は消える）
 # Rex にはタブ番号を表示する設定がないので、セッションの表示や Claude Code の状態が変わるたびにラベルを付け直す
 # zsh の起動時に呼ばれる。すでに動いていれば何もしない
 
@@ -14,24 +15,24 @@ cd ~ || exit 1
 # Nerd Font の数字の範囲指定やラベルの切り出しを文字単位で行う
 [[ ${LC_ALL:-${LC_CTYPE:-$LANG}} == *(#i)utf(-|)8* ]] || export LC_ALL=en_US.UTF-8
 
-# md-numeric_N_box。コードポイントが等間隔ではないので並べて書く
+# md-numeric_N_box と md-numeric_N_box_outline。コードポイントが等間隔ではないので並べて書く
 typeset -A digits=(
   0 $'\U000F03A1' 1 $'\U000F03A4' 2 $'\U000F03A7' 3 $'\U000F03AA' 4 $'\U000F03AD'
   5 $'\U000F03B1' 6 $'\U000F03B3' 7 $'\U000F03B6' 8 $'\U000F03B9' 9 $'\U000F03BC'
 )
-# 付け直すときに取り除く、付けてある番号
-digit_prefix="([${(j::)${(@v)digits}}] ##)"
-
-# Claude Code の状態ごとのアイコン。色を付けたいので絵文字にする（ラベルにはエスケープシーケンスを入れられない）
-# ▶️ と ⏸️ は絵文字で表示させるための異体字セレクター（U+FE0F）を付けている
-typeset -A icons=(
-  blocked $'\u2753' error $'\u274C' working $'\u25B6\uFE0F' done $'\u2705' idle $'\u23F8\uFE0F'
+typeset -A outline_digits=(
+  0 $'\U000F03A3' 1 $'\U000F03A6' 2 $'\U000F03A9' 3 $'\U000F03AC' 4 $'\U000F03AE'
+  5 $'\U000F03B0' 6 $'\U000F03B5' 7 $'\U000F03B8' 8 $'\U000F03BB' 9 $'\U000F03BE'
 )
-typeset -A rank=(blocked 5 error 4 working 3 done 2 idle 1)
-# 付け直すときに取り除く、付けてある状態アイコン
-status_prefix="([${(j::)${(@v)icons}}]## ##)"
+# 付け直すときに取り除く、付けてある番号
+digit_prefix="([${(j::)${(@v)digits}}${(j::)${(@v)outline_digits}}] ##)"
 
-# ペイン（block）ごとの Claude Code の状態。報告がなければ空
+# 入力を求めているときのアイコン。色を付けたいので絵文字にする（ラベルにはエスケープシーケンスを入れられない）
+blocked_icon=$'\u2753'
+# 付け直すときに取り除く、付けてあるアイコン
+status_prefix="($blocked_icon ##)"
+
+# ペイン（block）ごとの Claude Code の状態。入力を求めていれば blocked、それ以外で動いていれば running、動いていなければ空
 typeset -A block_state
 
 # ペインの Claude Code の状態を問い合わせて block_state に入れる。変わったときだけ 0 を返す
@@ -40,8 +41,8 @@ refresh_block() {
   local st
   st=$(rex --autostart=false api call block.method \
     "$(jq -nc --arg s "$session_id" --arg b "$block_id" '{session_id: $s, block_id: $b, method: "program_status"}')" 2>/dev/null |
-    jq -r --argjson r '{"blocked":5,"error":4,"working":3,"done":2,"idle":1}' \
-      '[.records[]? | select(.effective_app == "claude-code") | .state | if $r[.] then . else "idle" end] | max_by($r[.]) // ""')
+    jq -r '[.records[]? | select(.effective_app == "claude-code") | .state] |
+      if length == 0 then "" elif any(. == "blocked") then "blocked" else "running" end')
   [[ ${block_state[$block_id]} == "$st" ]] && return 1
   block_state[$block_id]=$st
   return 0
@@ -64,11 +65,11 @@ renumber() {
        ([.value.layers[]?.blocks[]?.block_id] | join(" "))] | @tsv' |
     while IFS=$'\t' read -r window_id n count label blocks; do
       local base=${${label##${~status_prefix}}##${~digit_prefix}}
-      # タブのペインのうち、いちばん優先度の高い Claude Code の状態
-      local st= b
+      # タブのペインのどれかで、Claude Code が動いているか、入力を求めているか
+      local running= blocked= b=
       for b in ${=blocks}; do
-        local s=${block_state[$b]}
-        [[ -n $s ]] && (( ${rank[$s]} > ${rank[$st]:-0} )) && st=$s
+        [[ -n ${block_state[$b]} ]] && running=1
+        [[ ${block_state[$b]} == blocked ]] && blocked=1
       done
       local key=
       if (( count - n < 3 )); then
@@ -78,8 +79,10 @@ renumber() {
         key=$n
       fi
       local want=$base
-      [[ -n $key ]] && want="${digits[$key]}  $want"
-      [[ -n $st ]] && want="${icons[$st]} $want"
+      if [[ -n $key ]]; then
+        [[ -n $running ]] && want="${digits[$key]}  $want" || want="${outline_digits[$key]}  $want"
+      fi
+      [[ -n $blocked ]] && want="$blocked_icon $want"
       [[ $label == "$want" ]] && continue
       rex --autostart=false api call session.set_window_label \
         "$(jq -nc --arg s "$session_id" --arg w "$window_id" --arg l "$want" '{session_id: $s, window_id: $w, label: $l}')" \
