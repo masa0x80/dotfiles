@@ -1,33 +1,890 @@
-slackfont = "/slackfont Pending Mono HWNF"
-cm-feat = "✨ feat: "
-cm-fix = "🐛 fix: "
-cm-typo = "✏️ fix typo"
-cm-shell = "🐚 $ "
-cm-docs = "📝 docs: "
-cm-style = "💄 style: "
-cm-refactor = "♻️ refactor: "
-cm-perf = "⚡️ perf: "
-cm-test = "✅ test: "
-cm-chore = "🔨 chore: "
-cm-move = "🚚 move "
-cm-remove = "🔥 remove: "
-cm-ci = "👷 ci: "
-cm-merge = "🔀 merge: "
-cm-config = "🔧 config: "
-cm-tweaks = "🩹 Tweaks"
-cm-security = "🔒️ security: "
-cm-version = "🔖 version: "
-cm-wip = "🚧 WIP"
-cm-breaking-change = "💥 BREAKING CHANGE: "
-cm-hotfix = "🚑️ Hotfix"
-cm-pin = "📌 Fix version"
-cm-add = "➕ Add dependencies"
-cm-rmdep = "➖ Remove dependencies"
-cm-upgrade = "⬆️ Upgrade dependencies"
-cm-downgrade = "⬇️ Downgrade dependencies"
-cm-init = "🌱 Initial commit"
-"echo (multi lines)" = """
+"Slackのフォントを変更" = {
+  tags = ["slack"],
+  text = "/slackfont Pending Mono HWNF",
+}
+
+cm-feat = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "✨ [{?scope}] feat: ",
+}
+cm-fix = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🐛 [{?scope}] fix: ",
+}
+cm-typo = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "✏️ [{?scope}] fix typo",
+}
+cm-shell = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🐚 [{?scope}] $ ",
+}
+cm-docs = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "📝 [{?scope}] docs: ",
+}
+cm-style = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "💄 [{?scope}] style: ",
+}
+cm-refactor = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "♻️ [{?scope}] refactor: ",
+}
+cm-perf = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "⚡️ [{?scope}] perf: ",
+}
+cm-test = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "✅ [{?scope}] test: ",
+}
+cm-chore = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🔨 [{?scope}] chore: ",
+}
+cm-move = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🚚 [{?scope}] move ",
+}
+cm-remove = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🔥 [{?scope}] remove: ",
+}
+cm-ci = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "👷 [{?scope}] ci: ",
+}
+cm-merge = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🔀 [{?scope}] merge: ",
+}
+cm-config = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🔧 [{?scope}] config: ",
+}
+cm-tweaks = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🩹 [{?scope}] Tweaks",
+}
+cm-security = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🔒️ [{?scope}] security: ",
+}
+cm-version = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🔖 [{?scope}] version: ",
+}
+cm-wip = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🚧 [{?scope}] WIP",
+}
+cm-breaking-change = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "💥 [{?scope}] BREAKING CHANGE: ",
+}
+cm-hotfix = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🚑️ [{?scope}] Hotfix",
+}
+cm-pin = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "📌 [{?scope}] Fix version",
+}
+cm-add = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "➕ [{?scope}] Add dependencies",
+}
+cm-rmdep = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "➖ [{?scope}] Remove dependencies",
+}
+cm-upgrade = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "⬆️ [{?scope}] Upgrade dependencies",
+}
+cm-downgrade = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "⬇️ [{?scope}] Downgrade dependencies",
+}
+cm-init = {
+  tags = ["gitcommit", "jjdescription"],
+  text = "🌱 Initial commit",
+}
+"複数行の文字列をファイルに追記" = """
 cat << 'EOF' >> {cursor}
 
 
 EOF"""
+
+# docker
+"使っていないDockerのデータをすべて削除（Volumeを含む）" = {
+  tags = ["docker"],
+  text = "docker system prune -a --volumes",
+}
+"起動していないContainerを削除" = {
+  tags = ["docker"],
+  text = "docker ps -aqf status=exited | xargs docker rm -v",
+}
+"タグのついていないImageを削除" = {
+  tags = ["docker"],
+  text = "docker images -qf dangling=true | xargs docker rmi",
+}
+"どのContainerにも紐づいていないVolumeを削除" = {
+  tags = ["docker"],
+  text = "docker volume ls -qf dangling=true | xargs docker volume rm",
+}
+"Swagger Editorを起動" = {
+  tags = ["docker"],
+  text = "docker run -p 80:8080 -v $(pwd):/tmp -e SWAGGER_FILE=/tmp/{?oas_file_path} swaggerapi/swagger-editor",
+}
+"Swagger UIを起動" = {
+  tags = ["docker"],
+  text = "docker run -p 80:8080 -v $(pwd):/tmp -e SWAGGER_JSON=/tmp/{?oas_file_path} swaggerapi/swagger-ui",
+}
+"Composeのサービスを選んでバックグラウンドで起動" = {
+  keyword = "dcu",
+  tags = ["docker", "shell"],
+  text = "dc up -d",
+}
+"Composeのコンテナーを停止して削除" = {
+  keyword = "dcd",
+  tags = ["docker", "shell"],
+  text = "dc down",
+}
+
+# gh
+"PRを作成" = {
+  tags = ["gh"],
+  text = "gh pr create --title \"{?title}\"",
+}
+
+# git
+"ファイルをステージ" = {
+  keyword = "ga",
+  tags = ["git"],
+  text = "git add {cursor}",
+}
+"すべての変更をステージ" = {
+  keyword = "gaa",
+  tags = ["git"],
+  text = "git add --all",
+}
+"ローカルブランチの一覧" = {
+  keyword = "gb",
+  tags = ["git"],
+  text = "git branch",
+}
+"すべてのブランチの一覧（リモートを含む）" = {
+  keyword = "gba",
+  tags = ["git"],
+  text = "git branch -a",
+}
+"リモートブランチの一覧" = {
+  keyword = "gbr",
+  tags = ["git"],
+  text = "git branch --remote",
+}
+"ブランチを切り替え" = {
+  tags = ["git"],
+  text = "git switch {?BRANCH_NAME}",
+}
+"コミットを選んでチェリーピック" = {
+  tags = ["git", "fzf"],
+  text = "git cherry-pick $(git fzf)",
+}
+"ステージした変更の差分" = {
+  keyword = "gds",
+  tags = ["git"],
+  text = "git diff --staged",
+}
+"マージコミットを作ってマージ" = {
+  keyword = "gm",
+  tags = ["git"],
+  text = "git merge --no-ff {cursor}",
+}
+"コミット履歴（変更ファイルの統計付き）" = {
+  keyword = "glg",
+  tags = ["git"],
+  text = "git log --stat --color",
+}
+"コミット履歴（差分付き）" = {
+  keyword = "glgp",
+  tags = ["git"],
+  text = "git log --stat --color -p",
+}
+"リベースを中止" = {
+  keyword = "gra",
+  tags = ["git"],
+  text = "git rebase --abort",
+}
+"リベースを続行" = {
+  keyword = "grc",
+  tags = ["git"],
+  text = "git rebase --continue",
+}
+"リベース中のコミットをスキップ" = {
+  keyword = "grs",
+  tags = ["git"],
+  text = "git rebase --skip",
+}
+"コミットを選んで対話的にリベース" = {
+  keyword = "gri",
+  tags = ["git", "fzf"],
+  text = "git rebase -i $(git fzf)",
+}
+"コミットの内容を表示" = {
+  keyword = "gsh",
+  tags = ["git"],
+  text = "git show",
+}
+"作業ツリーの状態を表示" = {
+  keyword = "gst",
+  tags = ["git"],
+  text = "git status -sb",
+}
+"コミットを選んで順にレビュー" = {
+  keyword = "R",
+  tags = ["git"],
+  text = "git review",
+}
+"変更を一時退避" = {
+  tags = ["git"],
+  text = "git stash",
+}
+"退避した変更を戻す" = {
+  tags = ["git"],
+  text = "git stash pop",
+}
+"リモートを追加" = {
+  tags = ["git"],
+  text = "git remote add {?remote_name=origin} {?remote_url}",
+}
+"リモートの名前を変更" = {
+  tags = ["git"],
+  text = "git remote rename {?old_remote_name} {?new_remote_name}",
+}
+"リモートを削除" = {
+  tags = ["git"],
+  text = "git remote remove {?remote_name}",
+}
+"履歴なしでクローン（全ブランチとサブモジュールを含む）" = {
+  tags = ["git"],
+  text = "git clone --depth=1 --no-single-branch --recurse-submodules {?repository} {?clone_directory}",
+}
+"サブモジュールを追加" = {
+  tags = ["git"],
+  text = "git submodule add {?repository} {?path}",
+}
+"サブモジュールを更新（初期化しない）" = {
+  tags = ["git"],
+  text = "git submodule update",
+}
+"すべてのサブモジュールでmasterをプル" = {
+  tags = ["git"],
+  text = "git submodule foreach git pull origin master",
+}
+"すべてのサブモジュールを初期化して更新" = {
+  tags = ["git"],
+  text = "git submodule update --init --recursive",
+}
+"直近のコミットを取り消し（変更も破棄）" = {
+  tags = ["git"],
+  text = "git reset --hard HEAD~{?number_of_commits}",
+}
+"直近のコミットを取り消し（変更は残す）" = {
+  tags = ["git"],
+  text = "git reset --soft HEAD~{?number_of_commits}",
+}
+"ステージを取り消し" = {
+  tags = ["git"],
+  text = "git reset --",
+}
+"リモートのデフォルトブランチの参照を修正" = {
+  tags = ["git"],
+  text = "git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/{?BRANCH_NAME}",
+}
+"ブランチを作ってworktreeを追加" = {
+  tags = ["git"],
+  text = "git worktree add git-worktrees/{?BRANCH_NAME} -b {?BRANCH_NAME}",
+}
+"worktreeを削除" = {
+  tags = ["git"],
+  text = "git worktree remove {cursor}",
+}
+"不要になったworktreeの情報を整理" = {
+  tags = ["git"],
+  text = "git worktree prune",
+}
+"現在のブランチの上流をoriginに設定" = {
+  keyword = "gbu",
+  tags = ["git", "shell"],
+  text = "git branch -u origin/$(git branch --show-current) $(git branch --show-current)",
+}
+"コミットを作成（差分を見ながら編集）" = {
+  keyword = "gc",
+  tags = ["git", "shell"],
+  text = "git commit -v",
+}
+"直前のコミットを修正" = {
+  keyword = "gc!",
+  tags = ["git", "shell"],
+  text = "git commit --amend",
+}
+"ステージしていない変更の差分" = {
+  keyword = "gd",
+  tags = ["git", "shell"],
+  text = "git diff",
+}
+"リモートの変更を取得" = {
+  keyword = "gf",
+  tags = ["git", "shell"],
+  text = "git fetch",
+}
+"コミットを選んでfixupコミットを作成" = {
+  keyword = "gfx",
+  tags = ["git", "shell"],
+  text = "git fixup",
+}
+"コミットを選んで内容を表示" = {
+  keyword = "lg",
+  tags = ["git", "fzf", "shell"],
+  text = "git fzf show",
+}
+"コミット履歴（1行のグラフ）" = {
+  keyword = "glog",
+  tags = ["git", "shell"],
+  text = "git log --oneline --color --graph",
+}
+"現在のブランチをプッシュ" = {
+  keyword = "gpush",
+  tags = ["git", "shell"],
+  text = "git push origin $(git current-branch)",
+}
+"プルしてマージ済みブランチを削除" = {
+  keyword = "gpull",
+  tags = ["git", "shell"],
+  text = "git pull && git delete-merged-branches",
+}
+"安全に強制プッシュ" = {
+  keyword = "gpush!",
+  tags = ["git", "shell"],
+  text = "git push --force-with-lease",
+}
+"指定したブランチにリベース" = {
+  keyword = "grb",
+  tags = ["git", "shell"],
+  text = "git rebase {?BRANCH_NAME}",
+}
+"デフォルトブランチにリベース" = {
+  keyword = "grm",
+  tags = ["git", "shell"],
+  text = "git rebase $(git default-branch)",
+}
+"コミットを選んで打ち消し" = {
+  keyword = "grv",
+  tags = ["git", "fzf", "shell"],
+  text = "echo $(git fzf) | xargs -I {} git revert {}",
+}
+"署名付きタグを作成" = {
+  keyword = "gts",
+  tags = ["git", "shell"],
+  text = "git tag -s {cursor}",
+}
+"デフォルトブランチに切り替え" = {
+  keyword = "M",
+  tags = ["git", "shell"],
+  text = "git switch $(git default-branch)",
+}
+"ブランチを作って切り替え" = {
+  keyword = "br",
+  tags = ["git", "shell"],
+  text = "git switch -c {?NEW_BRANCH_NAME}",
+}
+"lazygitを起動" = {
+  keyword = "LG",
+  tags = ["git", "shell"],
+  text = "lazygit",
+}
+
+# grep
+"前後の文字列に挟まれた部分を抽出（grep、Perl正規表現）" = {
+  tags = ["grep"],
+  text = "grep -oP '(?<={?BEFORE}).+(?={?AFTER})' {?FILE}",
+}
+
+# curl
+"Bearerトークン付きでリクエスト（curl）" = {
+  tags = ["curl"],
+  text = "curl -X {?method=GET|POST|PUT|DELETE|PATCH} -H \"Authorization: Bearer {?token=$API_TOKEN}\" '{?url}'",
+}
+
+# http, httpie
+"Bearerトークン付きでリクエスト（HTTPie）" = {
+  tags = ["http", "httpie"],
+  text = "http {?method=GET|POST|PUT|DELETE|PATCH} '{?url}' \"Authorization: Bearer {?token=$API_TOKEN}\"",
+}
+
+# jj
+"jj: 現在までの履歴を件数を指定して表示" = {
+  tags = ["jj"],
+  text = "jj log -r '::@' -n {?num}",
+}
+"jj: コマンドを実行" = {
+  keyword = "j",
+  tags = ["jj", "shell"],
+  text = "jj",
+}
+"jj: mainを指定したリビジョンに移動" = {
+  keyword = "jbm",
+  tags = ["jj", "shell"],
+  text = "jj bookmark set main -r {?revision=@}",
+}
+"jj: ブックマークを設定" = {
+  keyword = "jbs",
+  tags = ["jj", "shell"],
+  text = "jj bookmark set {cursor}",
+}
+"jj: プッシュ" = {
+  keyword = "jp",
+  tags = ["jj", "shell"],
+  text = "jj git push",
+}
+"jj: リモートの変更を取得" = {
+  keyword = "jf",
+  tags = ["jj", "shell"],
+  text = "jj git fetch",
+}
+"jj: 指定したリビジョンを打ち消し" = {
+  keyword = "jrv",
+  tags = ["jj", "shell"],
+  text = "jj revert --onto @ -r {cursor}",
+}
+"jj: 履歴を古い順に表示" = {
+  keyword = "jl",
+  tags = ["jj", "shell"],
+  text = "jj log --reversed",
+}
+"jj: 作業コピーの状態を表示" = {
+  keyword = "js",
+  tags = ["jj", "shell"],
+  text = "jj status",
+}
+"jj: 差分を表示" = {
+  keyword = "jdi",
+  tags = ["jj", "shell"],
+  text = "jj diff",
+}
+"jj: 説明を編集" = {
+  keyword = "jde",
+  tags = ["jj", "shell"],
+  text = "jj desc",
+}
+"jj: 新しいリビジョンを作成" = {
+  keyword = "jn",
+  tags = ["jj", "shell"],
+  text = "jj new",
+}
+"jj: 移動先を選んでリベース" = {
+  keyword = "jre",
+  tags = ["jj", "shell"],
+  text = "jj-rebase",
+}
+
+"今週の木曜日の日付を表示" = {
+  tags = ["date"],
+  text = "date --date \"$(date --date 'last sunday' +%Y-%m-%d) 4 days\" +%Y-%m-%d",
+}
+"textlintの設定ファイルを作成" = {
+  tags = ["textlint"],
+  text = "echo '{ \"rules\": {} }' > .textlintrc.json",
+}
+"Neovimのデータとキャッシュを削除" = {
+  tags = ["nvim"],
+  text = "rm -rf ~/.local/{share,state}/nvim ~/.cache/nvim",
+}
+"Macのハードウェア情報を表示" = {
+  tags = ["mac"],
+  text = "system_profiler SPHardwareDataType",
+}
+
+# python
+"簡易HTTPサーバーを起動" = {
+  tags = ["python"],
+  text = "python -m http.server {?port=3000} --directory .",
+}
+"venvを作成してdirenvで有効化" = {
+  tags = ["python"],
+  text = "python -m venv venv; echo \"venv\" > .gitignore; echo \"source_env_if_exists venv/bin/activate\" > .envrc; direnv allow",
+}
+"venvを作成して依存パッケージをインストール" = {
+  tags = ["python"],
+  text = "python -m venv venv; pip install -r requirements.txt",
+}
+"インストール済みパッケージをrequirements.txtに書き出し" = {
+  tags = ["python"],
+  text = "pip freeze > requirements.txt",
+}
+"requirements.txtからパッケージをインストール" = {
+  tags = ["python"],
+  text = "pip install -r requirements.txt",
+}
+
+# rails
+"Railsプロジェクトを作成" = {
+  tags = ["rails"],
+  text = "rails new {?project_name} --database=mysql --skip-bundle --skip-test --skip-turbolinks --skip-action-mailer --skip-action-mailbox --skip-action-text --skip-active-storage",
+}
+"Railsプロジェクトを現在のディレクトリーに作成" = {
+  tags = ["rails"],
+  text = "rails new . --database=mysql --skip-bundle --skip-test --skip-turbolinks --skip-action-mailer --skip-action-mailbox --skip-action-text --skip-active-storage",
+}
+"Scaffoldを生成" = {
+  tags = ["rails"],
+  text = "rails g scaffold {?model} name:string:index email:string:unique",
+}
+"コントローラーを生成" = {
+  tags = ["rails"],
+  text = "rails g controller {?models} --helper=false --assets=false",
+}
+"モデルを生成" = {
+  tags = ["rails"],
+  text = "rails g model {?model}",
+}
+"マイグレーションを生成（カラム追加）" = {
+  tags = ["rails"],
+  text = "rails g migration {?AddColumnNameToTableName} {?new_column}:{?type=string|integer|boolean|text|datetime}",
+}
+"データベースの環境名を設定" = {
+  tags = ["rails"],
+  text = "rails db:environment:set RAILS_ENV={?env=development|test|production}",
+}
+"Railsコンソールを起動" = {
+  keyword = "c",
+  tags = ["rails", "shell"],
+  text = "rails c",
+}
+"Railsサーバーを起動" = {
+  keyword = "s",
+  tags = ["rails", "shell"],
+  text = "rails s -p $RAILS_SERVER_PORT",
+}
+"データベースのコンソールを起動" = {
+  keyword = "db",
+  tags = ["rails", "shell"],
+  text = "rails db",
+}
+"ルーティングの一覧" = {
+  keyword = "rr",
+  tags = ["rails", "shell"],
+  text = "rails routes",
+}
+"Springを停止" = {
+  keyword = "ss",
+  tags = ["rails", "shell"],
+  text = "spring stop",
+}
+
+# ruby
+"gemをvendor/bundleにインストール" = {
+  keyword = "bi",
+  tags = ["ruby"],
+  text = "bundle config set --local path vendor/bundle; bundle config set --local bin vendor/bin; bundle config set --local cache_all_platforms true; bundle install",
+}
+"gemをvendor/bundleにインストール（ローカルのgemだけを使用）" = {
+  keyword = "bil",
+  tags = ["ruby"],
+  text = "bundle config set --local path vendor/bundle; bundle config set --local bin vendor/bin; bundle config set --local cache_all_platforms true; bundle install --local",
+}
+"Solargraphを初期設定" = {
+  tags = ["ruby"],
+  text = "solargraph download-core; solargraph bundle; solargraph config",
+}
+"Bundlerの環境でコマンドを実行" = {
+  keyword = "be",
+  tags = ["ruby", "shell"],
+  text = "bundle exec {cursor}",
+}
+"RSpecのテストを実行" = {
+  keyword = "t",
+  tags = ["ruby", "shell"],
+  text = "rspec",
+}
+
+# sed
+"前後の文字列に挟まれた部分を抽出（sed）" = {
+  tags = ["sed"],
+  text = "sed 's|{?BEFORE}\\(.*\\){?AFTER}|\\1|' {?FILE}",
+}
+
+# ssh
+"複数のホストに同時にSSH接続" = {
+  tags = ["ssh"],
+  text = "xpanes --ssh {?host_names}",
+}
+"SSHの設定を編集" = {
+  keyword = "sconf",
+  tags = ["ssh", "shell"],
+  text = "vi ~/.ssh/config",
+}
+
+# zsh
+"前方一致除去（最短一致） ^pattern" = {
+  tags = ["zsh"],
+  text = "${V#{?pattern}}",
+}
+"前方一致除去（最長一致） ^(pattern)+" = {
+  tags = ["zsh"],
+  text = "${V##{?pattern}}",
+}
+"後方一致除去（最短一致） pattern$" = {
+  tags = ["zsh"],
+  text = "${V%{?pattern}}",
+}
+"後方一致除去（最長一致） (pattern)+$" = {
+  tags = ["zsh"],
+  text = "${V%%{?pattern}}",
+}
+"完全一致削除 ^pattern$" = {
+  tags = ["zsh"],
+  text = "${V:#{?pattern}}",
+}
+"前方一致抽出（最短一致） ^pattern" = {
+  tags = ["zsh"],
+  text = "${(M)LIST#{?pattern}}",
+}
+"前方一致抽出（最長一致） ^(pattern)+" = {
+  tags = ["zsh"],
+  text = "${(M)LIST##{?pattern}}",
+}
+"後方一致抽出（最短一致） pattern$" = {
+  tags = ["zsh"],
+  text = "${(M)LIST%{?pattern}}",
+}
+"後方一致抽出（最長一致） (pattern)+$" = {
+  tags = ["zsh"],
+  text = "${(M)LIST%%{?pattern}}",
+}
+"完全一致抽出 ^pattern$" = {
+  tags = ["zsh"],
+  text = "${(M)LIST:#{?pattern}}",
+}
+"文字列置換（最長一致） sub" = {
+  tags = ["zsh"],
+  text = "${V/{?pattern}/{?replacement}}",
+}
+"文字列置換（最長一致） gsub" = {
+  tags = ["zsh"],
+  text = "${V//{?pattern}/{?replacement}}",
+}
+"文字列置換（最短一致） sub" = {
+  tags = ["zsh"],
+  text = "${(S)V/{?pattern}/{?replacement}}",
+}
+"文字列置換（最短一致） gsub" = {
+  tags = ["zsh"],
+  text = "${(S)V//{?pattern}/{?replacement}}",
+}
+"文字列置換（完全一致）" = {
+  tags = ["zsh"],
+  text = "${V:/{?pattern}/{?replacement}}",
+}
+
+# shell
+"ファイルの追記を監視" = {
+  keyword = "tailf",
+  tags = ["shell", "tail"],
+  text = "tail -f {cursor}",
+}
+"ファイルの差分をunified形式で表示" = {
+  keyword = "diff",
+  tags = ["shell", "diff"],
+  text = "diff -u {cursor}",
+}
+"コマンドを0.5秒ごとに実行" = {
+  keyword = "watch",
+  tags = ["shell", "watch"],
+  text = "watch -n 0.5 {cursor}",
+}
+"ディレクトリーを親ごと作成" = {
+  keyword = "md",
+  tags = ["shell", "mkdir"],
+  text = "mkdir -p {cursor}",
+}
+"出力を表示しながらクリップボードにコピー" = {
+  keyword = "C",
+  tags = ["shell", "tee"],
+  text = "| tee >(pbcopy)",
+}
+"出力をfzfで絞り込み" = {
+  keyword = "F",
+  tags = ["shell", "fzf"],
+  text = "| fzf",
+}
+"出力をripgrepで検索" = {
+  keyword = "G",
+  tags = ["shell", "grep", "rg"],
+  text = "| rg {cursor}",
+}
+"出力の先頭だけを表示" = {
+  keyword = "H",
+  tags = ["shell", "head"],
+  text = "| head",
+}
+"出力の末尾だけを表示" = {
+  keyword = "T",
+  tags = ["shell", "tail"],
+  text = "| tail",
+}
+"出力をbatで表示" = {
+  keyword = "L",
+  tags = ["shell", "cat", "bat"],
+  text = "| bat",
+}
+"出力のJSONを整形" = {
+  keyword = "J",
+  tags = ["shell", "jq"],
+  text = "| jq .",
+}
+"標準出力とエラー出力を捨てる" = {
+  keyword = "N",
+  tags = ["shell", "null"],
+  text = ">/dev/null 2>&1",
+}
+"標準出力を捨てる" = {
+  keyword = "N1",
+  tags = ["shell", "null"],
+  text = ">/dev/null",
+}
+"エラー出力を捨てる" = {
+  keyword = "N2",
+  tags = ["shell", "null"],
+  text = "2>/dev/null",
+}
+"変更のあるファイルを選んで挿入" = {
+  keyword = "GST",
+  tags = ["shell", "git", "fzf"],
+  text = "$(git status -s | fzf --query=\"$@\" | awk \"{print \\$2}\")",
+}
+"コミットを選んでハッシュを挿入" = {
+  keyword = "GH",
+  tags = ["shell", "git", "fzf"],
+  text = "$(git fzf)",
+}
+"隠しファイルも含めて検索" = {
+  keyword = "g",
+  tags = ["shell", "rg"],
+  text = "rg --hidden {cursor}",
+}
+"ファイルを色付きで表示" = {
+  keyword = "cat",
+  tags = ["shell", "cat", "bat"],
+  text = "bat {cursor}",
+}
+"ファイルの一覧（隠しファイルを含む）" = {
+  keyword = "l",
+  tags = ["shell", "ls"],
+  text = "ls -a",
+}
+"ファイルの詳細一覧（gitの状態付き）" = {
+  keyword = "ll",
+  tags = ["shell", "ls"],
+  text = "ls -l --git",
+}
+"ファイルの詳細一覧（隠しファイルとgitの状態付き）" = {
+  keyword = "la",
+  tags = ["shell", "ls"],
+  text = "ls -la --git",
+}
+"ファイルをツリーで表示" = {
+  keyword = "tree",
+  tags = ["shell", "tree", "eza"],
+  text = "eza --icons -T",
+}
+"ファイルを復元できる形で削除" = {
+  keyword = "rm",
+  tags = ["shell", "rm", "rip"],
+  text = "rip {cursor}",
+}
+"ブックマークを検索" = {
+  keyword = "b",
+  tags = ["shell"],
+  text = "bookmark",
+}
+"ディスク使用量を表示" = {
+  keyword = "du",
+  tags = ["shell", "du", "dust"],
+  text = "dust",
+}
+
+# vagrant
+"Vagrantの仮想マシンを確認なしで削除" = {
+  keyword = "vdf",
+  tags = ["vagrant", "shell"],
+  text = "vagrant destroy -f",
+}
+"すべてのVagrant環境の状態を表示" = {
+  keyword = "vst",
+  tags = ["vagrant", "shell"],
+  text = "vagrant global-status",
+}
+
+# direnv
+".envrcを許可" = {
+  keyword = "da",
+  tags = ["direnv", "shell"],
+  text = "direnv allow",
+}
+
+# aws
+"AWSの認証情報付きでコマンドを実行" = {
+  keyword = "A",
+  tags = ["aws", "shell"],
+  text = "aws-vault exec $AWS_PROFILE -- {cursor}",
+}
+
+# ghq
+"リポジトリーをghqで取得" = {
+  keyword = "Get",
+  tags = ["ghq", "shell"],
+  text = "ghq get {cursor}",
+}
+
+# mysql
+"MySQLに接続（mycli）" = {
+  keyword = "mysql",
+  tags = ["mysql", "shell"],
+  text = "mycli",
+}
+
+# postgresql
+"PostgreSQLに接続（pgcli）" = {
+  keyword = "psql",
+  tags = ["postgresql", "shell"],
+  text = "pgcli",
+}
+
+# silicon
+"クリップボードのコードを画像化" = {
+  keyword = "Si",
+  tags = ["silicon", "shell"],
+  text = "silicon --to-clipboard --from-clipboard -l ts",
+}
+"クリップボードのコードを画像化（行を強調）" = {
+  keyword = "SI",
+  tags = ["silicon", "shell"],
+  text = "silicon --to-clipboard --from-clipboard -l ts --highlight-lines \"1;2-3\"",
+}
+
+# npm
+"npmのテストを実行" = {
+  tags = ["npm", "shell"],
+  text = "npm run test",
+}
+
+# claude
+"Claude Codeを起動" = {
+  keyword = "cl",
+  tags = ["claude", "shell"],
+  text = "claude",
+}
