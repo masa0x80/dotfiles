@@ -1208,42 +1208,6 @@
                         ]
                     },
                     {
-                        "description": "Activate Rex: <C-Cmd-p> ▶ Rex を前面に出してから <C-Cmd-p>（_misc セッションを開く）",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.superlogical\\.rex$"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "p",
-                                    "modifiers": { "mandatory": ["command", "control"] }
-                                },
-                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 200 },
-                                "to": [{ "software_function": { "open_application": { "bundle_identifier": "com.superlogical.rex" } } }],
-                                "to_delayed_action": {
-                                    "to_if_canceled": [
-                                        {
-                                            "key_code": "p",
-                                            "modifiers": ["command", "control"]
-                                        }
-                                    ],
-                                    "to_if_invoked": [
-                                        {
-                                            "key_code": "p",
-                                            "modifiers": ["command", "control"]
-                                        }
-                                    ]
-                                },
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "QUIT（長押し）",
                         "manipulators": [
                             {

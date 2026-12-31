@@ -380,33 +380,6 @@ pbind("ctrl+s", "last_pane")
 -- エージェント・UI・その他
 ------------------------------------------------------------------------------
 
--- _misc セッションを開く（なければ作る）
--- 他のアプリからは Karabiner が Rex を前面に出してから ctrl+cmd+p を送る
-local MISC_SESSION = "_misc"
-rex.action({
-	name = "open_misc",
-	title = "Open _misc Session",
-	run = function(_, _)
-		local list = check(rex.call("session.list", {}))
-		local id
-		for _, s in ipairs(list.sessions or {}) do
-			if s.label == MISC_SESSION then
-				id = s.session_id
-			end
-		end
-		if id == nil then
-			local created = check(rex.call("session.create", {
-				label = MISC_SESSION,
-				initial_windows = { { layout = rex.layout.block({ flavor = "com.superlogical.terminal.shell" }) } },
-			}))
-			id = created.session_id
-		end
-		-- 表示するセッションの切り替えはクライアント自身のアクションに任せる
-		rex.client.queue("session.select", { session_id = id })
-	end,
-})
-rex.bind("ctrl+cmd+p", "open_misc")
-
 -- jump-blocked → エージェントの状態一覧
 pbind("ctrl+a", "pane.view_activity")
 pbind("ctrl+[Period]", "client.sidebar.activity.toggle") -- toggle_sidebar
