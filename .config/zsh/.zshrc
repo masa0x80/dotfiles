@@ -96,7 +96,6 @@ if (( ${+commands[mise]} )); then
 fi
 _eval_cache fzf -- fzf --zsh && source $REPLY
 _eval_cache direnv -- direnv hook zsh && source $REPLY
-_eval_cache zabrze -- zabrze init --bind-keys && source $REPLY
 
 autoload -Uz add-zsh-hook
 
