@@ -30,20 +30,18 @@
                         ]
                     },
                     {
-                        "description": "<C-m>や<Cmd-m>でEnter",
+                        "description": "<C-m> ▶ Enter",
                         "manipulators": [
                             {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": ["^com\\.superlogical\\.rex$"],
+                                        "type": "frontmost_application_unless"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "m",
                                     "modifiers": { "mandatory": ["control"] }
-                                },
-                                "to": [{ "key_code": "return_or_enter" }],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "m",
-                                    "modifiers": { "mandatory": ["command"] }
                                 },
                                 "to": [{ "key_code": "return_or_enter" }],
                                 "type": "basic"
