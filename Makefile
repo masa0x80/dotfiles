@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon sheldon claude monaca-ime railgun pitta patan shutatan arep terminfo
+install: mise-update bat silicon sheldon claude monaca-ime railgun pitta patan shutatan arep penpoink terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -159,8 +159,9 @@ pitta: APP_NAME := Pitta
 patan: APP_NAME := Patan
 shutatan: APP_NAME := Shutatan
 arep: APP_NAME := Arep
-.PHONY: railgun pitta patan shutatan arep
-railgun pitta patan shutatan arep: bootstrap
+penpoink: APP_NAME := Penpoink
+.PHONY: railgun pitta patan shutatan arep penpoink
+railgun pitta patan shutatan arep penpoink: bootstrap
 	GHQ_ROOT="$(GHQ_ROOT)" $(if $(LOCAL_CODESIGN_IDENTITY),CODESIGN_IDENTITY="$(LOCAL_CODESIGN_IDENTITY)") \
 		./scripts/install_from_source $@ run \
 		/Applications/$(APP_NAME).app/Contents/MacOS/$(APP_NAME)

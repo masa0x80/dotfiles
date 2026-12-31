@@ -1,0 +1,10 @@
+# 書き込みモードを始める・終えるキー。"" にすると割り当てない（メニューバーからは操作できる）
+hotkey = "option+control+space"
+# 押しながらポインターを動かすと線を描くキー: "option" "ctrl" "shift" "cmd"（"ctrl+option" のような組み合わせも可）
+operationModifier = "option+control" # 線の操作で押すキー。control / option / shift / cmd とその組み合わせ
+
+[line]
+# 線の色: "#RRGGBB" か、不透明度を加えた "#RRGGBBAA"
+color = "#D65F5288"
+# 線の太さ（ポイント。0.5〜200）
+width = 8
