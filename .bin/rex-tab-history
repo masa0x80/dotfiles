@@ -11,6 +11,8 @@
 #   前景プロセスが前回と同じまま届いたら、そのセッションに切り替わったとみなす
 
 emulate -L zsh
+# 起動したディレクトリーの mise.toml が未信頼だと mise の shim 経由の jq が失敗するので、ホームに移動しておく
+cd ~ || exit 1
 zmodload zsh/system || exit 1
 
 # init.lua の PANE_HISTORY と揃える
