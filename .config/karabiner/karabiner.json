@@ -422,37 +422,6 @@
                         ]
                     },
                     {
-                        "description": "IME変換範囲変更: <C-S-l> / <C-S-h> ▶ <S-RightArrow> / <S-LeftArrow>",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "l",
-                                    "modifiers": { "mandatory": ["control", "shift"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_arrow",
-                                        "modifiers": ["shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "h",
-                                    "modifiers": { "mandatory": ["control", "shift"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_arrow",
-                                        "modifiers": ["shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "カーソル移動: <C-a> / <C-e> ▶ Home / End",
                         "manipulators": [
                             {
@@ -1151,32 +1120,6 @@
                         ]
                     },
                     {
-                        "description": "<Cmd-Enter>  ▶ <Cmd-C-Enter>",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.github\\.wez\\.wezterm$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "return_or_enter",
-                                    "modifiers": { "mandatory": ["command"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "return_or_enter",
-                                        "modifiers": ["command", "control"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "Global Zoom Mute",
                         "manipulators": [
                             {
@@ -1215,7 +1158,7 @@
                                     "key_code": "q",
                                     "modifiers": { "mandatory": ["left_command"] }
                                 },
-                                "parameters": { "basic.to_if_held_down_threshold_milliseconds": 1280 },
+                                "parameters": { "basic.to_if_held_down_threshold_milliseconds": 640 },
                                 "to_if_held_down": [
                                     {
                                         "key_code": "q",
