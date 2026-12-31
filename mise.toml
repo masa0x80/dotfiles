@@ -137,7 +137,6 @@
 "brew-cask:figma" = "latest"
 "brew-cask:finicky" = "latest"
 "brew-cask:gcloud-cli" = "latest"
-"brew-cask:ghostty@tip" = "latest"
 "brew-cask:itsycal" = "latest"
 "brew-cask:karabiner-elements" = "latest"
 "brew-cask:keycastr" = "latest"
@@ -146,7 +145,6 @@
 "brew-cask:onedrive" = "latest"
 "brew-cask:rex-app" = "latest"
 "brew-cask:slack" = "latest"
-"brew-cask:wezterm" = "latest"
 "brew-cask:visual-studio-code" = "latest"
 
 "brew-cask:google-chrome" = "latest"
@@ -184,7 +182,6 @@
 "~/.config/dprint" = { source = ".config/dprint", mode = "symlink" }
 "~/.config/editline" = { source = ".config/editline", mode = "symlink" }
 "~/.config/fence" = { source = ".config/fence", mode = "symlink" }
-"~/.config/ghostty" = { source = ".config/ghostty", mode = "symlink" }
 "~/.config/git" = { source = ".config/git", mode = "symlink" }
 "~/.config/hadolint.yaml" = { source = ".config/hadolint.yaml", mode = "symlink" }
 "~/.config/irb" = { source = ".config/irb", mode = "symlink" }
@@ -208,7 +205,6 @@
 "~/.config/starship" = { source = ".config/starship", mode = "symlink" }
 "~/.config/starship.toml" = { source = ".config/starship.toml", mode = "symlink" }
 "~/.config/textlint" = { source = ".config/textlint", mode = "symlink" }
-"~/.config/wezterm" = { source = ".config/wezterm", mode = "symlink" }
 "~/.config/zabrze" = { source = ".config/zabrze", mode = "symlink" }
 "~/.config/zsh" = { source = ".config/zsh", mode = "symlink" }
 

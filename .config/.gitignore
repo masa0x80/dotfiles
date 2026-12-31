@@ -10,7 +10,6 @@
 !/editline
 !/fence
 !/git
-!/ghostty
 !/irb
 !/lazygit
 !/markdownlint
@@ -30,7 +29,6 @@
 !/shutatan
 !/silicon
 !/textlint
-!/wezterm
 !/zsh
 !/zabrze
 

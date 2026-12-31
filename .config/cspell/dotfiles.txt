@@ -121,7 +121,6 @@ vimium
 virt_text
 wantedly
 webm
-wezterm
 zcompile
 zdotdir
 zhistory

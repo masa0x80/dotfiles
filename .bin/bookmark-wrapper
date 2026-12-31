@@ -1,8 +1,0 @@
-#!/usr/bin/osascript
-
-tell application "Wezterm"
-  activate
-  tell application "System Events"
-    keystroke "j" using {command down}
-  end tell
-end tell

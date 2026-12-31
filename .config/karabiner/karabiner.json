@@ -127,8 +127,6 @@
                                             "^com\\.vivaldi\\.Vivaldi$",
                                             "^com\\.brave\\.Browser$",
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
@@ -157,8 +155,6 @@
                                             "^com\\.vivaldi\\.Vivaldi$",
                                             "^com\\.brave\\.Browser$",
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
@@ -184,8 +180,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
@@ -203,8 +197,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
@@ -227,8 +219,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
@@ -251,8 +241,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
@@ -280,8 +268,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_if"
@@ -305,8 +291,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_if"
@@ -375,8 +359,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
@@ -474,8 +456,6 @@
                                     {
                                         "bundle_identifiers": [
                                             "^com\\.googlecode\\.iterm2$",
-                                            "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.mitchellh\\.ghostty$",
                                             "^com\\.superlogical\\.rex$"
                                         ],
                                         "type": "frontmost_application_unless"
