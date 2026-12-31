@@ -111,6 +111,7 @@ for file (
   $zsh_dir/git.zsh(N)
   $zsh_dir/key-bindings.zsh(N)
   $zsh_dir/prompt.zsh(N)
+  $zsh_dir/railgun.zsh(N)
 
   # Load local configurations
   $HOME/.config.local/zsh/zshrc(N)

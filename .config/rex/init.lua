@@ -27,6 +27,9 @@ for i = 1, 9 do
 	rex.bind("alt+[Digit" .. i .. "]", "pane.send_key", { key = "alt+" .. i })
 end
 
+-- Railgun: zsh で ctrl+m と shift+space を Enter や space と区別できるようにする（アプリに入っている設定を読み込む）
+pcall(dofile, "/Applications/Railgun.app/Contents/Resources/railgun.lua")
+
 ------------------------------------------------------------------------------
 -- ペイン
 ------------------------------------------------------------------------------
