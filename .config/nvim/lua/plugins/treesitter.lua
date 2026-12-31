@@ -70,10 +70,6 @@ return {
 				require("nvim-treesitter").install(missing)
 			end
 
-			-- NOTE: markdownのindentは入れ子の深さxshiftwidthで計算されるので
-			-- markdownではautoindentとcommentsのリスト継続に委ねる
-			local skip_indentexpr = { markdown = true }
-
 			vim.api.nvim_create_autocmd("FileType", {
 				group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
 				callback = function(args)
@@ -83,9 +79,6 @@ return {
 					end
 
 					vim.treesitter.start(args.buf, lang)
-					if not skip_indentexpr[vim.bo[args.buf].filetype] then
-						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-					end
 				end,
 			})
 
