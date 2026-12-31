@@ -111,7 +111,6 @@ for file (
   $zsh_dir/ghq.zsh(N)
   $zsh_dir/git.zsh(N)
   $zsh_dir/key-bindings.zsh(N)
-  $zsh_dir/navi.zsh(N)
   $zsh_dir/prompt.zsh(N)
 
   # Load local configurations

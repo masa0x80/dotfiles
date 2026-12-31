@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon navi sheldon claude monaca-ime railgun pitta patan shutatan arep terminfo
+install: mise-update bat silicon sheldon claude monaca-ime railgun pitta patan shutatan arep terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -130,10 +130,6 @@ bat: bootstrap
 .PHONY: silicon
 silicon: bootstrap
 	cd ~/.config/bat && silicon --build-cache
-
-.PHONY: navi
-navi: bootstrap
-	./scripts/navi
 
 .PHONY: sheldon
 sheldon: bootstrap

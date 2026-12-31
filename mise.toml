@@ -68,7 +68,6 @@
 "brew:sheldon" = "latest"
 "brew:lazygit" = "latest"
 "brew:direnv" = "latest"
-"brew:navi" = "latest"
 "brew:ryooooooga/tap/zabrze" = "latest"
 
 # Development tools

@@ -20,8 +20,6 @@ git-worktrees/*
 
 .solargraph.yml
 
-.cheats.d
-
 .jj
 
 aicontext

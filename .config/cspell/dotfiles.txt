@@ -72,7 +72,6 @@ mdutil
 megalodon
 mycli
 nand
-navi
 neodev
 nestjs
 nisa
