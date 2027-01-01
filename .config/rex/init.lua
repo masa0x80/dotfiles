@@ -117,8 +117,98 @@ end
 rex.bind("resize/[Equal]", "pane.balance")
 rex.bind("resize/enter", "client.mode.exit")
 
+local function check(result, err)
+	if err ~= nil then
+		error(err, 0)
+	end
+	return result
+end
+
 -- copy_mode
-pbind("ctrl+f", "pane.copy_mode.enter")
+-- フルスクリーン表示のClaude Codeは会話をスクロールバックに残さないので、コピーモードに入る前に
+-- トランスクリプト表示（ctrl+o）から会話全体をスクロールバックに書き出す（[）
+-- コピーモードを抜けると、leave-transcript.luaがトランスクリプト表示も抜ける
+---@return boolean 書き出したトランスクリプト表示になっているか
+local function dump_claude_transcript(ctx)
+	local function call(method, args)
+		return check(rex.call("block.method", {
+			session_id = ctx.session_id,
+			block_id = ctx.block_id,
+			method = method,
+			args = args or {},
+		}))
+	end
+	---@param number integer DECのプライベートモードの番号
+	local function mode_set(number)
+		for _, m in ipairs(call("modes").modes or {}) do
+			if m.number == number then
+				return m.set
+			end
+		end
+		return false
+	end
+	local ALT_SCREEN = 1049
+	-- Claude Codeは、入力欄が使える間だけカーソルを表示する
+	-- （トランスクリプト表示や確認ダイアログでは隠れる）
+	local CURSOR_VISIBLE = 25
+	-- Claude Codeから開いたNeovimなどのエディターは有効にするが、Claude Code自身は使わない
+	-- （エディターを開いている間も、フォアグラウンドのプロセスはclaudeのまま）
+	local APP_CURSOR_KEYS = 1
+
+	---@return boolean 2秒以内にモードがオフになったか
+	local function wait_until_off(number)
+		for _ = 1, 40 do
+			if not mode_set(number) then
+				return true
+			end
+			rex.exec({ "/bin/sleep", "0.05" })
+		end
+		return false
+	end
+
+	local proc = call("process").foreground
+	if proc == nil or proc.name ~= "claude" then
+		return false
+	end
+	-- 代替スクリーンを使っていなければ、会話はすでにスクロールバックにある
+	-- （カーソルが隠れていれば書き出し済みのトランスクリプト表示、そうでなければ従来表示）
+	if not mode_set(ALT_SCREEN) then
+		return not mode_set(CURSOR_VISIBLE)
+	end
+	if mode_set(APP_CURSOR_KEYS) or not mode_set(CURSOR_VISIBLE) then
+		return false
+	end
+	call("write", { data = "\15" }) -- ctrl+o
+	-- 切り替わらなかったときは、入力欄に[を入力してしまわないようにやめる
+	if not wait_until_off(CURSOR_VISIBLE) then
+		return false
+	end
+	call("write", { data = "[" })
+	local dumped = wait_until_off(ALT_SCREEN)
+	rex.exec({ "/bin/sleep", "0.2" }) -- 書き出しが終わるのを待つ
+	return dumped
+end
+
+rex.action({
+	name = "copy_mode",
+	title = "Enter Copy Mode (Dump Claude Code Transcript)",
+	run = function(ctx, _)
+		local ok, dumped = pcall(dump_claude_transcript, ctx) -- 書き出しに失敗しても、コピーモードには入る
+		if ok and dumped and ctx.client_id ~= nil then
+			-- アクションは30秒で打ち切られるので、コピーモードを抜けるのを待つ処理は別のプロセスに任せる
+			rex.exec.start({
+				"/opt/homebrew/bin/rex", -- サーバーのPATHにはHomebrewが含まれない
+				"do",
+				os.getenv("HOME") .. "/.config/rex/leave-transcript.lua",
+				"client_id=" .. ctx.client_id,
+				"session_id=" .. ctx.session_id,
+				"block_id=" .. ctx.block_id,
+			}, { detach = true })
+		end
+		rex.client.queue("pane.copy_mode.enter")
+	end,
+})
+pbind("ctrl+f", "copy_mode")
 
 ------------------------------------------------------------------------------
 -- タブ
@@ -163,13 +253,6 @@ end
 
 -- break-pane: 現在のペインを、今いるタブのすぐ右の新しいタブとして独立させる (prefix+!)
 -- pane.move_to_new_tab は末尾にタブを作るので、仮のペインでタブを作って位置を決めてから入れ替える
-local function check(result, err)
-	if err ~= nil then
-		error(err, 0)
-	end
-	return result
-end
-
 rex.action({
 	name = "break_pane_right",
 	title = "Move Pane to New Tab (Right of Current)",
