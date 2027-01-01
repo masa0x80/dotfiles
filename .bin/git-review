@@ -7,11 +7,11 @@
         --format="%C(auto)%h%d %s %C(blue)%cr %C(green)%cN" | \
         fzf --tac --no-sort --tiebreak=index +m \
         --header 'Press CTRL-y to copy commit-hash into clipboard' \
-        --preview 'echo {} | rg -o \[a-f0-9\]\{7\} | head -1 | xargs -I % sh -c "git show --color=always %"' \
-        --bind "ctrl-y:execute-silent: (echo {} | rg -o \[a-f0-9\]\{7\} | head -1 | tr -d '\n' | pbcopy)" \
-        --bind "ctrl-m:execute: (echo {} | rg -o \[a-f0-9\]\{7\} | head -1 | xargs -I % sh -c 'git show --color=always %')"
+        --preview 'echo {} | rg -o \[a-f0-9\]\{7,\} | head -1 | xargs -I % sh -c "git show --color=always %"' \
+        --bind "ctrl-y:execute-silent: (echo {} | rg -o \[a-f0-9\]\{7,\} | head -1 | tr -d '\n' | pbcopy)" \
+        --bind "ctrl-m:execute: (echo {} | rg -o \[a-f0-9\]\{7,\} | head -1 | xargs -I % sh -c 'git show --color=always %')"
   else
-    commit_hash=$(git log --color=always --format="%C(auto)%h%d %s %C(blue)%cr %C(green)%cN" | fzf --no-sort --tiebreak=index +m --preview 'git show --color=always {1}' --bind "ctrl-y:execute-silent: (printf {1} | pbcopy)" | rg -o \[a-f0-9\]\{7\})
+    commit_hash=$(git log --color=always --format="%C(auto)%h%d %s %C(blue)%cr %C(green)%cN" | fzf --no-sort --tiebreak=index +m --preview 'git show --color=always {1}' --bind "ctrl-y:execute-silent: (printf {1} | pbcopy)" | rg -o \[a-f0-9\]\{7,\})
     test -z "$commit_hash" && return
 
     num=$(git log --pretty="%h" | rg -n "$commit_hash" | cut -d : -f 1)
