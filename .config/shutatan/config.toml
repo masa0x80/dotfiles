@@ -1,2 +1,11 @@
 excluded_bundle_ids = [
 ]
+
+[keys]
+all_windows = "cmd+tab"        # すべてのアプリを切り替える
+same_app = "opt+tab"           # 使用中のアプリのウインドウを切り替える
+next = ["right", "down", "j"]       # 次を選ぶ
+previous = ["left", "up", "k"]      # 前を選ぶ
+opposite = "space"             # 反対側を選ぶ
+commit = ["return", "enter"]   # 切り替える
+cancel = "escape"              # 切り替えずに閉じる
