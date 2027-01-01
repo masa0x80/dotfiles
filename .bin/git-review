@@ -1,5 +1,18 @@
 #!/usr/bin/env zsh
 
+header='Press CTRL-y to copy commit-hash into clipboard'
+# $hash をコピーし、結果をヘッダーに表示する (カーソル移動で元のヘッダーに戻る)
+copy_hash='
+if [ -z "$hash" ]; then
+    echo "⚠️ No commit-hash on this line"
+elif printf %s "$hash" | pbcopy; then
+    echo "✅ Copied: $hash"
+else
+    echo "❌ Failed to copy: $hash"
+fi'
+copy_from_graph='hash=$(echo {} | rg -o "[a-f0-9]\{7,}" | head -1)'$copy_hash
+copy_first_field='hash={1}'$copy_hash
+
 # NOTE: ページャー表示中の Ctrl-C で less だけが残り、fzf と端末を奪い合うのを防ぐため、ctrl-m では SIGINT を無視する
 
 () {
@@ -8,21 +21,23 @@
     git log --color=always --graph --grep $issue_id \
         --format="%C(auto)%h%d %s %C(blue)%cr %C(green)%cN" | \
         fzf --tac --no-sort --tiebreak=index +m \
-        --header 'Press CTRL-y to copy commit-hash into clipboard' \
+        --header "$header" \
         --preview 'echo {} | rg -o \[a-f0-9\]\{7,\} | head -1 | xargs -I % sh -c "git show --color=always %"' \
-        --bind "ctrl-y:execute-silent: (echo {} | rg -o \[a-f0-9\]\{7,\} | head -1 | tr -d '\n' | pbcopy)" \
+        --bind "focus:change-header($header)" \
+        --bind "ctrl-y:transform-header:$copy_from_graph" \
         --bind "ctrl-m:execute: (trap '' INT; echo {} | rg -o \[a-f0-9\]\{7,\} | head -1 | xargs -I % sh -c 'git show --color=always %')"
   else
-    commit_hash=$(git log --color=always --format="%C(auto)%h%d %s %C(blue)%cr %C(green)%cN" | fzf --no-sort --tiebreak=index +m --preview 'git show --color=always {1}' --bind "ctrl-y:execute-silent: (printf {1} | pbcopy)" | rg -o \[a-f0-9\]\{7,\})
+    commit_hash=$(git log --color=always --format="%C(auto)%h%d %s %C(blue)%cr %C(green)%cN" | fzf --no-sort --tiebreak=index +m --header "$header" --preview 'git show --color=always {1}' --bind "focus:change-header($header)" --bind "ctrl-y:transform-header:$copy_first_field" | rg -o \[a-f0-9\]\{7,\})
     test -z "$commit_hash" && return
 
     num=$(git log --pretty="%h" | rg -n "$commit_hash" | cut -d : -f 1)
     git log --color=always --reverse -$num \
         --format="%C(auto)%h%d %s %C(blue)%cr %C(green)%cN" | \
         fzf --no-sort --tiebreak=index +m \
-        --header 'Press CTRL-y to copy commit-hash into clipboard' \
+        --header "$header" \
         --preview 'git show --color=always {1}' \
-        --bind "ctrl-y:execute-silent: (printf {1} | pbcopy)" \
+        --bind "focus:change-header($header)" \
+        --bind "ctrl-y:transform-header:$copy_first_field" \
         --bind "ctrl-m:execute: (trap '' INT; echo {1} | xargs -I % sh -c 'git show --color=always %')"
   fi
 } "$1"
