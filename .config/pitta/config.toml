@@ -6,12 +6,6 @@ gap = 3
 cyclesSizes = true
 # ディスプレイを移すとき、カーソルも一緒に動かすか
 movesCursor = true
-# 画面の端へのドラッグで配置するか
-dragSnapping = true
-# 上端へドラッグしたとき: "topHalf" / "maximize"
-topSnap = "topHalf"
-# 下端へドラッグしたとき: "bottomHalf" / "thirds"
-bottomSnap = "bottomHalf"
 # 最前面にある間、Pitta を無効にするアプリ
 excludedBundleIDs = []
 
