@@ -27,6 +27,12 @@ for i = 1, 9 do
 	rex.bind("alt+[Digit" .. i .. "]", "pane.send_key", { key = "alt+" .. i })
 end
 
+-- ctrl+cmd+j/k で 1 行、ctrl+cmd+d/u で半ページ、プレビューをスクロールする（snacks.nvim と fzf）
+-- fzf は cmd を含むキーを扱えないので、ctrl+alt に変換して送る（ctrl+alt+j/k/u そのものは Pitta が使っている）
+for _, key in ipairs({ "j", "k", "d", "u" }) do
+	rex.bind("ctrl+cmd+" .. key, "pane.send_key", { key = "ctrl+alt+" .. key })
+end
+
 -- Railgun: zsh で ctrl+m と shift+space を Enter や space と区別できるようにする（アプリに入っている設定を読み込む）
 pcall(dofile, "/Applications/Railgun.app/Contents/Resources/railgun.lua")
 

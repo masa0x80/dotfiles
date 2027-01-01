@@ -63,7 +63,7 @@ EOF
       --bind "ctrl-t:execute-silent([[ \$(cat $state_file) == 'filtered' ]] && echo 'all' > $state_file || echo 'filtered' > $state_file)+transform:[[ \$(cat $state_file) == 'all' ]] \
           && echo \"reload($and_search all {q})+change-border-label('🌐 全記事 $suffix')\" \
           || echo \"reload($and_search filtered {q})+change-border-label('📌 Pickup $suffix')\"" \
-      --bind ctrl-u:page-up,ctrl-d:page-down,ctrl-j:preview-down,ctrl-k:preview-up,ctrl-g:toggle-all,ctrl-/:deselect-all,ctrl-q:deselect-all \
+      --bind ctrl-u:half-page-up,ctrl-d:half-page-down,ctrl-alt-j:preview-down,ctrl-alt-k:preview-up,ctrl-alt-d:preview-half-page-down,ctrl-alt-u:preview-half-page-up,ctrl-j:ignore,ctrl-k:ignore,ctrl-g:toggle-all,ctrl-/:deselect-all,ctrl-q:deselect-all \
       --border-label="📌 Pickup $suffix" \
       --border=rounded \
       --phony -q "" \

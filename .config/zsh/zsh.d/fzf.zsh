@@ -3,7 +3,7 @@
 #
 
 if (( ${+commands[fzf]} )); then
-  export FZF_DEFAULT_OPTS='--ansi --reverse --extended --multi --cycle --bind=ctrl-u:page-up,ctrl-d:page-down,ctrl-j:preview-down,ctrl-k:preview-up,ctrl-g:toggle-all,ctrl-/:deselect-all,ctrl-q:deselect-all'
+  export FZF_DEFAULT_OPTS='--ansi --reverse --extended --multi --cycle --bind=ctrl-u:half-page-up,ctrl-d:half-page-down,ctrl-alt-j:preview-down,ctrl-alt-k:preview-up,ctrl-alt-d:preview-half-page-down,ctrl-alt-u:preview-half-page-up,ctrl-j:ignore,ctrl-k:ignore,ctrl-g:toggle-all,ctrl-/:deselect-all,ctrl-q:deselect-all'
   FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
       --color=spinner:#F5E0DC,hl:#F38BA8 \
       --color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC \
