@@ -187,7 +187,7 @@
 "~/.config/lazygit" = { source = ".config/lazygit", mode = "symlink" }
 "~/.config/markdown-preview" = { source = ".config/markdown-preview", mode = "symlink" }
 "~/.config/markdownlint" = { source = ".config/markdownlint", mode = "symlink" }
-"~/.config/monaca-ime/config.toml" = { source = ".config/monaca-ime/config.toml", mode = "symlink" }
+"~/.config/monaca/config.toml" = { source = ".config/monaca/config.toml", mode = "symlink" }
 "~/.config/mycli" = { source = ".config/mycli", mode = "symlink" }
 "~/.config/npm" = { source = ".config/npm", mode = "symlink" }
 "~/.config/nvim" = { source = ".config/nvim", mode = "symlink" }

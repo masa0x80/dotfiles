@@ -23,7 +23,7 @@ pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon sheldon claude monaca-ime railgun pitta patan shutatan arep penpoink terminfo
+install: mise-update bat silicon sheldon claude monaca railgun pitta patan shutatan arep penpoink terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -147,10 +147,10 @@ claude:
 	./scripts/claude
 
 # 未インストールか、更新がある場合だけ、ビルドしてインストールする
-.PHONY: monaca-ime
-monaca-ime: bootstrap
-	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source monaca-ime install \
-		"$(HOME)/Library/Input Methods/MonacaIME.app/Contents/MacOS/MonacaIME"
+.PHONY: monaca
+monaca: bootstrap
+	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source monaca install \
+		"$(HOME)/Library/Input Methods/Monaca.app/Contents/MacOS/Monaca"
 
 # 環境変数 LOCAL_CODESIGN_IDENTITY の証明書で署名する。未設定ならアドホック署名になる
 # NOTE: make install は終了させるだけなので、起動し直す make run を使う
