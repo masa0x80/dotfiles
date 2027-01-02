@@ -1,0 +1,35 @@
+#!/bin/bash
+set -euo pipefail
+
+# 自作アプリのインストールスクリプト（masa0x80/install_apps）を取得・更新して実行する
+#
+# Usage: install_apps
+
+dir="${GHQ_ROOT:-$HOME/.ghq}/github.com/masa0x80/install_apps"
+
+update_source() {
+  # 開発中の変更を壊さないように、変更のない main だけを更新する
+  [ "$(git -C "$dir" branch --show-current)" = main ] &&
+    [ -z "$(git -C "$dir" status --porcelain)" ] || return 1
+  # リモートがなければ、手元の main をそのまま使う
+  git -C "$dir" remote get-url origin >/dev/null 2>&1 || return 0
+  git -C "$dir" fetch --quiet origin main &&
+    git -C "$dir" merge --quiet --ff-only FETCH_HEAD
+}
+
+# 非公開のリポジトリーなどで、認証情報の入力待ちにならないようにする
+export GIT_TERMINAL_PROMPT=0
+
+if [ ! -d "$dir" ]; then
+  if ! git clone https://github.com/masa0x80/install_apps.git "$dir"; then
+    echo "WARNING: Could not clone install_apps. Skipped." >&2
+    exit 0
+  fi
+elif ! update_source; then
+  echo "Could not update $dir (local changes, not on main, diverged or offline). Using it as is." >&2
+fi
+
+# アプリの一覧は dotfiles で管理しているものを使う
+export APPS_CONF="${APPS_CONF:-${XDG_CONFIG_HOME:-$HOME/.config}/install_apps/apps.conf}"
+
+exec "$dir/install_apps"

@@ -182,6 +182,7 @@
 "~/.config/fence" = { source = ".config/fence", mode = "symlink" }
 "~/.config/git" = { source = ".config/git", mode = "symlink" }
 "~/.config/hadolint.yaml" = { source = ".config/hadolint.yaml", mode = "symlink" }
+"~/.config/install_apps" = { source = ".config/install_apps", mode = "symlink" }
 "~/.config/irb" = { source = ".config/irb", mode = "symlink" }
 "~/.config/karabiner" = { source = ".config/karabiner", mode = "symlink" }
 "~/.config/lazygit" = { source = ".config/lazygit", mode = "symlink" }

@@ -16,6 +16,9 @@ export XDG_STATE_HOME=$HOME/.local/state
 # ghq
 export GHQ_ROOT="$HOME/.ghq"
 
+# install_apps でインストールする自作アプリの一覧
+export APPS_CONF="$XDG_CONFIG_HOME/install_apps/apps.conf"
+
 # Rex の既定の TERM（xterm-256color）は打ち消し線に対応していないので、Ghostty の terminfo を使う
 # NOTE: terminfo は `make terminfo` で ~/.terminfo に入れる（Ghostty のインストールは不要）
 #       Neovim の :terminal など、Rex の中で動く別の端末は対象外にする

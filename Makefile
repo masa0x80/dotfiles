@@ -17,13 +17,14 @@ help:
 	@echo "make brew-prune              #=> Uninstall Homebrew packages no longer declared"
 	@echo "make brew-check-versions     #=> Check for newer major versions of versioned formulas"
 	@echo "make rust-update             #=> Update Rust crates"
+	@echo "make apps                    #=> Build and install my apps"
 
 .PHONY: pull
 pull:
 	git pull --rebase --autostash origin main
 
 .PHONY: install
-install: mise-update bat silicon sheldon claude monaca railgun pitta patan shutatan arep penpoink terminfo
+install: mise-update bat silicon sheldon claude apps terminfo
 	@ # ログに埋もれないよう、全タスクの完了後に表示する
 	@./scripts/brew_check_versions
 	@$(MAKE) --no-print-directory post-install
@@ -147,21 +148,7 @@ claude:
 	./scripts/claude
 
 # 未インストールか、更新がある場合だけ、ビルドしてインストールする
-.PHONY: monaca
-monaca: bootstrap
-	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_from_source monaca install \
-		"$(HOME)/Library/Input Methods/Monaca.app/Contents/MacOS/Monaca"
-
-# 環境変数 LOCAL_CODESIGN_IDENTITY の証明書で署名する。未設定ならアドホック署名になる
-# NOTE: make install は終了させるだけなので、起動し直す make run を使う
-railgun: APP_NAME := Railgun
-pitta: APP_NAME := Pitta
-patan: APP_NAME := Patan
-shutatan: APP_NAME := Shutatan
-arep: APP_NAME := Arep
-penpoink: APP_NAME := Penpoink
-.PHONY: railgun pitta patan shutatan arep penpoink
-railgun pitta patan shutatan arep penpoink: bootstrap
-	GHQ_ROOT="$(GHQ_ROOT)" $(if $(LOCAL_CODESIGN_IDENTITY),CODESIGN_IDENTITY="$(LOCAL_CODESIGN_IDENTITY)") \
-		./scripts/install_from_source $@ run \
-		/Applications/$(APP_NAME).app/Contents/MacOS/$(APP_NAME)
+# アプリの一覧は .config/install_apps/apps.conf に書く。署名などは https://github.com/masa0x80/install_apps を参照
+.PHONY: apps
+apps: bootstrap
+	GHQ_ROOT="$(GHQ_ROOT)" ./scripts/install_apps
